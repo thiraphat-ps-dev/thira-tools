@@ -18,6 +18,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Git Conflict Reader](https://github.com/thiraphat-ps-dev/git-conflict-reader) | Read and resolve conflict markers, with plain-word sides for merge, rebase and stash |
 | [Workflow Graph](https://github.com/thiraphat-ps-dev/workflow-graph) | See a GitHub Actions workflow as a job graph, with expanded matrices and security checks |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
+| [exports Resolver](https://github.com/thiraphat-ps-dev/exports-resolver) | See which file every import of a package resolves to in Node, bundlers and TypeScript |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
 | [Bundle Receipt](https://github.com/thiraphat-ps-dev/bundle-receipt) | A package.json as a shop receipt, priced by install size |
 | [Session Timeline](https://github.com/thiraphat-ps-dev/session-timeline) | See where a Claude Code session spent its time |
