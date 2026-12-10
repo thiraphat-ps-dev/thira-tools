@@ -12,6 +12,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Test Diff Reader](https://github.com/thiraphat-ps-dev/test-diff-reader) | Read Jest and Vitest failures by path, with invisible character differences spelled out |
 | [Stack Unminify](https://github.com/thiraphat-ps-dev/stack-unminify) | Map a production stack trace back to original files, lines and function names |
 | [Log Lens](https://github.com/thiraphat-ps-dev/log-lens) | Read JSON and text logs as a table, with a level timeline, field filters and one request end to end |
+| [Workflow Graph](https://github.com/thiraphat-ps-dev/workflow-graph) | See a GitHub Actions workflow as a job graph, with expanded matrices and security checks |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
 | [Bundle Receipt](https://github.com/thiraphat-ps-dev/bundle-receipt) | A package.json as a shop receipt, priced by install size |
@@ -23,7 +24,7 @@ Each tool lives in its own repository. This repository only holds the index page
 
 ## Adding a tool
 
-Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `css`, `deps`, `ai`).
+Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `ci`, `css`, `deps`, `ai`).
 
 ## License
 
