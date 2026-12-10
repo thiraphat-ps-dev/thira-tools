@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Thira Tools</title>
+<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, long TypeScript errors, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
+<script>
+try { var t = localStorage.getItem('thira-tools:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f6f6f4;--card:#fff;--well:#f1f1ee;--border:#e3e3e0;--text:#191919;--muted:#666;--accent:#257de0;
+  --red:#d64541;--green:#2f9e57;--amber:#d99a00;--violet:#7c4dff;--teal:#0b8a8a;--ink:#c9c9c4;--ink2:#dcdcd7;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--page:#111;--card:#191919;--well:#222;--border:#2e2e2e;--text:#f2f2f2;--muted:#a3a3a3;--accent:#5aa2f0;
+  --red:#ff7a73;--green:#6bd38f;--amber:#ffcc4d;--violet:#b49bff;--teal:#4fd1c5;--ink:#4a4a4a;--ink2:#383838;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--page:#111;--card:#191919;--well:#222;--border:#2e2e2e;--text:#f2f2f2;--muted:#a3a3a3;--accent:#5aa2f0;
+  --red:#ff7a73;--green:#6bd38f;--amber:#ffcc4d;--violet:#b49bff;--teal:#4fd1c5;--ink:#4a4a4a;--ink2:#383838;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,72px) 16px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--accent)}
+.lede{color:var(--muted);font-size:clamp(16px,2vw,18px);max-width:58ch;margin:12px 0 0}
+.promise{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:13px;color:var(--muted)}
+.promise svg{flex:none;color:var(--green)}
+.theme{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.theme:hover{background:var(--well)}
+.theme:focus-visible,.filters button:focus-visible,.tool a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 20px}
+.filters button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+.filters button:hover{background:var(--well)}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--page);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.tool{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.tool:hover{transform:translateY(-2px);box-shadow:0 10px 28px #0000001a}
+.tool[hidden]{display:none}
+.shot{display:block;width:100%;aspect-ratio:2/1;background:var(--well);border-bottom:1px solid var(--border)}
+.body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.tool h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+.tool h2 a{text-decoration:none}
+.tool h2 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.tool p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:12px/1 var(--mono);padding:4px 8px;border-radius:6px;background:var(--well);color:var(--muted)}
+.src{position:relative;z-index:1;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 6px;border-radius:6px}
+.src:hover{color:var(--text);background:var(--well)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:48px 0 14px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:var(--muted)}
+.empty{color:var(--muted);padding:24px 0}
+@media (prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Thira <span>Tools</span></h1>
+      <p class="lede">Small tools for the things developers squint at: GraphQL traffic, long TypeScript errors, the CSS cascade, lockfile diffs. Paste it in, read it plainly.</p>
+      <p class="promise"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.8v3.9c0 3.2 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.6 5.5-6.8V3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>One HTML file each. Runs in your browser. Nothing you paste is uploaded.</p>
+    </div>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <nav class="filters" aria-label="Filter tools">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="api" aria-pressed="false">API &amp; data</button>
+    <button type="button" data-filter="ts" aria-pressed="false">TypeScript</button>
+    <button type="button" data-filter="css" aria-pressed="false">CSS</button>
+    <button type="button" data-filter="deps" aria-pressed="false">Dependencies</button>
+    <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+  </nav>
+
+  <section class="grid" id="tools" aria-label="Developer tools">
+
+    <article class="tool" data-tags="api">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect x="20" y="20" width="160" height="120" rx="8" fill="var(--card)" stroke="var(--border)"/>
+        <rect x="190" y="20" width="110" height="120" rx="8" fill="var(--card)" stroke="var(--border)"/>
+        <rect x="32" y="34" width="36" height="7" rx="3.5" fill="var(--violet)"/><rect x="72" y="34" width="54" height="7" rx="3.5" fill="var(--text)" opacity=".7"/>
+        <rect x="44" y="50" width="40" height="7" rx="3.5" fill="var(--text)" opacity=".7"/><rect x="88" y="50" width="30" height="7" rx="3.5" fill="var(--amber)"/>
+        <rect x="56" y="66" width="62" height="7" rx="3.5" fill="var(--text)" opacity=".55"/>
+        <rect x="56" y="82" width="44" height="7" rx="3.5" fill="var(--text)" opacity=".55"/>
+        <rect x="56" y="98" width="70" height="7" rx="3.5" fill="var(--teal)"/>
+        <rect x="44" y="114" width="10" height="7" rx="3.5" fill="var(--text)" opacity=".7"/>
+        <text x="202" y="42" font-family="ui-monospace,monospace" font-size="12" fill="var(--muted)">{</text>
+        <rect x="214" y="52" width="34" height="7" rx="3.5" fill="var(--accent)"/><rect x="252" y="52" width="36" height="7" rx="3.5" fill="var(--green)"/>
+        <rect x="214" y="68" width="26" height="7" rx="3.5" fill="var(--accent)"/><rect x="244" y="68" width="20" height="7" rx="3.5" fill="var(--red)"/>
+        <rect x="214" y="84" width="40" height="7" rx="3.5" fill="var(--accent)"/><rect x="258" y="84" width="30" height="7" rx="3.5" fill="var(--ink)"/>
+        <text x="202" y="112" font-family="ui-monospace,monospace" font-size="12" fill="var(--muted)">}</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/gql-inspector/">GQL Inspector</a></h2>
+        <p>Split a GraphQL cURL into query, variables and headers with secrets masked. View, search and diff JSON responses.</p>
+        <div class="meta"><div class="tags"><span>graphql</span><span>json</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/gql-inspector">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="ts">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect x="20" y="18" width="280" height="34" rx="8" fill="var(--card)" stroke="var(--red)" stroke-width="1.5"/>
+        <circle cx="38" cy="35" r="6" fill="var(--red)"/>
+        <rect x="52" y="31" width="30" height="8" rx="4" fill="var(--red)" opacity=".8"/><rect x="88" y="31" width="70" height="8" rx="4" fill="var(--text)" opacity=".65"/>
+        <rect x="170" y="31" width="40" height="8" rx="4" fill="var(--green)" opacity=".9"/><rect x="216" y="31" width="66" height="8" rx="4" fill="var(--text)" opacity=".65"/>
+        <path d="M44 62v78M44 82h22M44 112h22M44 140h22M86 92v10h14" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="70" y="77" width="90" height="10" rx="5" fill="var(--text)" opacity=".5"/>
+        <rect x="104" y="97" width="70" height="10" rx="5" fill="var(--text)" opacity=".4"/>
+        <rect x="70" y="107" width="110" height="10" rx="5" fill="var(--text)" opacity=".5"/>
+        <rect x="70" y="135" width="60" height="10" rx="5" fill="var(--text)" opacity=".5"/><rect x="136" y="134" width="38" height="12" rx="6" fill="var(--ink2)" stroke="var(--ink)"/>
+        <text x="155" y="143" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="var(--muted)">…</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/type-trace/">Type Trace</a></h2>
+        <p>Paste a long TypeScript error and read it as a tree: the root cause first, the property path to it, long types folded.</p>
+        <div class="meta"><div class="tags"><span>typescript</span><span>tsc</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/type-trace">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="css">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="11">
+          <rect x="20" y="18" width="280" height="30" rx="8" fill="var(--card)" stroke="var(--green)" stroke-width="1.5"/>
+          <path d="m32 33 5 5 9-10" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="58" y="37" fill="var(--text)">.card .title</text><text x="220" y="37" fill="var(--muted)">(0,2,0)</text>
+          <rect x="20" y="58" width="280" height="30" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="58" y="77" fill="var(--muted)" text-decoration="line-through">h2.title</text><text x="220" y="77" fill="var(--muted)">(0,1,1)</text>
+          <rect x="20" y="98" width="280" height="30" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="58" y="117" fill="var(--muted)" text-decoration="line-through">@layer base h2</text><text x="220" y="117" fill="var(--muted)">layer</text>
+        </g>
+        <path d="M34 73h12M34 113h12" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        <rect x="120" y="138" width="80" height="8" rx="4" fill="var(--ink2)"/>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/cascade-court/">Cascade Court</a></h2>
+        <p>Paste HTML and CSS, click an element, and see which rule wins each property and why: layers, specificity, order, inheritance.</p>
+        <div class="meta"><div class="tags"><span>css</span><span>cascade</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cascade-court">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="deps">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="12" font-weight="700">
+          <rect x="20" y="18" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="32" y="36" fill="var(--green)">+</text>
+          <rect x="48" y="27" width="80" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="236" y="27" width="50" height="8" rx="4" fill="var(--green)" opacity=".8"/>
+          <rect x="20" y="50" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="32" y="68" fill="var(--red)">−</text>
+          <rect x="48" y="59" width="64" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="236" y="59" width="50" height="8" rx="4" fill="var(--red)" opacity=".8"/>
+          <rect x="20" y="82" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.5"/><text x="31" y="100" fill="var(--amber)">↑</text>
+          <rect x="48" y="91" width="96" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="200" y="91" width="28" height="8" rx="4" fill="var(--ink)"/><rect x="236" y="91" width="50" height="8" rx="4" fill="var(--amber)"/>
+          <rect x="20" y="114" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="28" y="132" fill="var(--violet)">×2</text>
+          <rect x="56" y="123" width="72" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="236" y="123" width="50" height="8" rx="4" fill="var(--violet)" opacity=".8"/>
+        </g>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/lockfile-diff/">Lockfile Diff</a></h2>
+        <p>Paste two lockfiles, or the git diff of one, and see what was added, removed, bumped a major or duplicated.</p>
+        <div class="meta"><div class="tags"><span>npm</span><span>yarn</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/lockfile-diff">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="deps">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <path d="M100 12h120v132l-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6z" fill="var(--card)" stroke="var(--border)"/>
+        <rect x="136" y="22" width="48" height="8" rx="4" fill="var(--text)" opacity=".7"/>
+        <path d="M112 38h96" stroke="var(--ink)" stroke-dasharray="3 3"/>
+        <g fill="var(--text)" opacity=".5"><rect x="112" y="46" width="52" height="6" rx="3"/><rect x="112" y="60" width="40" height="6" rx="3"/><rect x="112" y="74" width="60" height="6" rx="3"/><rect x="112" y="88" width="34" height="6" rx="3"/><rect x="112" y="102" width="46" height="6" rx="3"/></g>
+        <g fill="var(--muted)"><rect x="184" y="46" width="24" height="6" rx="3"/><rect x="190" y="60" width="18" height="6" rx="3"/><rect x="180" y="74" width="28" height="6" rx="3"/><rect x="192" y="88" width="16" height="6" rx="3"/><rect x="186" y="102" width="22" height="6" rx="3"/></g>
+        <path d="M112 116h96" stroke="var(--ink)" stroke-dasharray="3 3"/>
+        <rect x="112" y="124" width="36" height="8" rx="4" fill="var(--text)" opacity=".8"/><rect x="172" y="124" width="36" height="8" rx="4" fill="var(--red)"/>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/bundle-receipt/">Bundle Receipt</a></h2>
+        <p>Paste a package.json, get a shop receipt: every dependency is a line item priced by its install size.</p>
+        <div class="meta"><div class="tags"><span>package.json</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/bundle-receipt">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="ai">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g fill="var(--muted)" font-family="ui-monospace,monospace" font-size="10"><text x="20" y="34">Read</text><text x="20" y="64">Edit</text><text x="20" y="94">Bash</text><text x="20" y="124">Think</text></g>
+        <path d="M60 140h240" stroke="var(--border)"/>
+        <rect x="60" y="24" width="26" height="14" rx="3" fill="var(--accent)"/><rect x="132" y="24" width="14" height="14" rx="3" fill="var(--accent)"/><rect x="240" y="24" width="20" height="14" rx="3" fill="var(--accent)"/>
+        <rect x="90" y="54" width="38" height="14" rx="3" fill="var(--green)"/><rect x="196" y="54" width="40" height="14" rx="3" fill="var(--green)"/>
+        <rect x="150" y="84" width="42" height="14" rx="3" fill="var(--amber)"/><rect x="264" y="84" width="36" height="14" rx="3" fill="var(--amber)"/>
+        <rect x="64" y="114" width="10" height="14" rx="3" fill="var(--violet)"/><rect x="112" y="114" width="16" height="14" rx="3" fill="var(--violet)"/><rect x="236" y="114" width="8" height="14" rx="3" fill="var(--violet)"/>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/session-timeline/">Session Timeline</a></h2>
+        <p>Drop a Claude Code transcript and see where the session spent its time. Runs entirely in the browser.</p>
+        <div class="meta"><div class="tags"><span>claude code</span><span>jsonl</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/session-timeline">Source</a></div>
+      </div>
+    </article>
+
+  </section>
+  <p class="empty" id="empty" hidden>No tools in this group yet.</p>
+
+  <h3>Also made</h3>
+  <section class="grid" aria-label="Other tools">
+
+    <article class="tool">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g transform="translate(112 16)">
+          <rect width="96" height="128" rx="8" fill="var(--teal)" opacity=".25"/>
+          <g fill="#3a2a22"><rect x="16" y="16" width="64" height="16"/><rect x="8" y="32" width="16" height="32"/><rect x="72" y="32" width="16" height="32"/></g>
+          <rect x="24" y="32" width="48" height="48" fill="#f0c49b"/>
+          <rect x="32" y="48" width="8" height="8" fill="#191919"/><rect x="56" y="48" width="8" height="8" fill="#191919"/>
+          <rect x="40" y="64" width="16" height="8" fill="#d6735a"/>
+          <rect x="40" y="80" width="16" height="8" fill="#f0c49b"/><rect x="16" y="88" width="64" height="40" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/pixel-portrait/">Pixel Portrait</a></h2>
+        <p>Turn a photo into a pixel-art avatar: crop, palette, dither, touch up by hand, export PNG or SVG. The photo never leaves your device.</p>
+        <div class="meta"><div class="tags"><span>canvas</span><span>pixel art</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/pixel-portrait">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect width="320" height="160" fill="#141a33"/>
+        <g fill="#fff" opacity=".7"><circle cx="40" cy="24" r="1.2"/><circle cx="110" cy="40" r="1"/><circle cx="200" cy="18" r="1.4"/><circle cx="300" cy="60" r="1"/></g>
+        <circle cx="262" cy="30" r="10" fill="#f6e7b0"/>
+        <g fill="#26305a"><rect x="20" y="90" width="34" height="70"/><rect x="60" y="60" width="28" height="100"/><rect x="94" y="100" width="40" height="60"/><rect x="140" y="44" width="34" height="116"/><rect x="180" y="80" width="30" height="80"/><rect x="216" y="70" width="38" height="90"/><rect x="260" y="104" width="40" height="56"/></g>
+        <g fill="#ffd166"><rect x="66" y="70" width="6" height="6"/><rect x="76" y="90" width="6" height="6"/><rect x="146" y="56" width="6" height="6"/><rect x="160" y="78" width="6" height="6"/><rect x="146" y="110" width="6" height="6"/><rect x="186" y="92" width="6" height="6"/><rect x="224" y="82" width="6" height="6"/><rect x="238" y="104" width="6" height="6"/><rect x="28" y="104" width="6" height="6"/><rect x="104" y="112" width="6" height="6"/><rect x="270" y="116" width="6" height="6"/></g>
+      </svg>
+      <div class="body">
+        <h2><a href="https://github.com/thiraphat-ps-dev/commit-city">Commit City</a></h2>
+        <p>Your year of GitHub contributions as an animated pixel city at night, for your profile README.</p>
+        <div class="meta"><div class="tags"><span>github action</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/commit-city">Source</a></div>
+      </div>
+    </article>
+
+  </section>
+
+  <footer>
+    <span>Made by <a href="https://github.com/thiraphat-ps-dev">Thiraphat</a>. MIT licensed.</span>
+    <a href="https://github.com/thiraphat-ps-dev/thira-tools">Source for this page</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function current() { return root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function label() { btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+  label();
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('thira-tools:theme', next); } catch (e) {}
+    label();
+  });
+
+  var buttons = document.querySelectorAll('.filters button'), tools = document.querySelectorAll('#tools .tool'), empty = document.getElementById('empty');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.filter, shown = 0;
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      tools.forEach(function (t) {
+        var on = f === 'all' || t.dataset.tags.split(' ').indexOf(f) !== -1;
+        t.hidden = !on; if (on) shown++;
+      });
+      empty.hidden = shown > 0;
+    });
+  });
+})();
+</script>
+</body>
+</html>
