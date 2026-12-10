@@ -15,6 +15,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Stack Unminify](https://github.com/thiraphat-ps-dev/stack-unminify) | Map a production stack trace back to original files, lines and function names |
 | [Log Lens](https://github.com/thiraphat-ps-dev/log-lens) | Read JSON and text logs as a table, with a level timeline, field filters and one request end to end |
 | [EXPLAIN Visualizer](https://github.com/thiraphat-ps-dev/explain-visualizer) | Read a PostgreSQL plan by self time, bad row estimates and disk spills |
+| [Git Conflict Reader](https://github.com/thiraphat-ps-dev/git-conflict-reader) | Read and resolve conflict markers, with plain-word sides for merge, rebase and stash |
 | [Workflow Graph](https://github.com/thiraphat-ps-dev/workflow-graph) | See a GitHub Actions workflow as a job graph, with expanded matrices and security checks |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
