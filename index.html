@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Thira Tools</title>
-<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, layout shifts, responsive images, z-index stacking, link previews, Content-Security-Policy, HTTP caching, font fallbacks, translation files, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
+<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, layout shifts, responsive images, z-index stacking, link previews, Content-Security-Policy, HTTP caching, font fallbacks, translation files, accessibility structure, Unicode text, test coverage, semver ranges, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
 <script>
 try { var t = localStorage.getItem('thira-tools:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -86,7 +86,8 @@ footer a{color:var(--muted)}
     <button type="button" data-filter="ci" aria-pressed="false">Git, CI &amp; Docker</button>
     <button type="button" data-filter="perf" aria-pressed="false">Performance</button>
     <button type="button" data-filter="sec" aria-pressed="false">Security</button>
-    <button type="button" data-filter="i18n" aria-pressed="false">i18n</button>
+    <button type="button" data-filter="i18n" aria-pressed="false">Text &amp; i18n</button>
+    <button type="button" data-filter="a11y" aria-pressed="false">Accessibility</button>
     <button type="button" data-filter="seo" aria-pressed="false">SEO</button>
     <button type="button" data-filter="css" aria-pressed="false">CSS</button>
     <button type="button" data-filter="deps" aria-pressed="false">Dependencies</button>
@@ -501,6 +502,98 @@ footer a{color:var(--muted)}
         <h2><a href="https://thiraphat-ps-dev.github.io/locale-diff/">Locale Diff</a></h2>
         <p>Compare translation files with the source language: missing keys, placeholder and plural mismatches, untranslated text, duplicate keys.</p>
         <div class="meta"><div class="tags"><span>i18n</span><span>json · yaml · po</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/locale-diff">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="a11y">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="system-ui,sans-serif" font-size="10">
+          <rect x="16" y="16" width="140" height="128" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="26" y="36" fill="var(--text)" font-weight="700">h1  Shop</text>
+          <text x="38" y="56" fill="var(--red)" font-weight="700">h3  Lamps</text>
+          <text x="38" y="70" fill="var(--red)" font-size="8.5">level 2 skipped</text>
+          <text x="38" y="92" fill="var(--text)" font-weight="700">h2  Delivery</text>
+          <text x="50" y="112" fill="var(--text)">h3  Returns</text>
+          <path d="M30 42v66M30 52h6M30 88h6M42 98v10h6" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+          <rect x="170" y="16" width="134" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="178" y="33" fill="var(--muted)">link</text><text x="206" y="33" fill="var(--text)" font-weight="600">"Home"</text>
+          <rect x="170" y="48" width="134" height="26" rx="6" fill="var(--card)" stroke="var(--red)"/><text x="178" y="65" fill="var(--muted)">button</text><text x="216" y="65" fill="var(--red)" font-weight="600">no name</text>
+          <rect x="170" y="80" width="134" height="26" rx="6" fill="var(--card)" stroke="var(--amber)"/><text x="178" y="97" fill="var(--muted)">link</text><text x="206" y="97" fill="var(--amber)" font-weight="600">"click here"</text>
+          <rect x="170" y="112" width="134" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="178" y="129" fill="var(--muted)">textbox</text><text x="222" y="129" fill="var(--text)" font-weight="600">"Email"</text>
+        </g>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/a11y-outline/">A11y Outline</a></h2>
+        <p>Paste HTML and see its headings outline, landmarks, accessible names and tab order as assistive tech users meet them, with the mistakes flagged.</p>
+        <div class="meta"><div class="tags"><span>accessibility</span><span>wcag</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/a11y-outline">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="i18n debug">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="9.5">
+          <rect x="16" y="18" width="288" height="26" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="26" y="35" fill="var(--text)" font-size="12">p</text><text x="52" y="35" fill="var(--muted)">U+0070</text><text x="112" y="35" fill="var(--text)">LATIN SMALL LETTER P</text>
+          <rect x="16" y="48" width="288" height="26" rx="5" fill="var(--card)" stroke="var(--red)"/>
+          <text x="26" y="65" fill="var(--red)" font-size="12">а</text><text x="52" y="65" fill="var(--muted)">U+0430</text><text x="112" y="65" fill="var(--red)">CYRILLIC SMALL LETTER A</text>
+          <rect x="16" y="78" width="288" height="26" rx="5" fill="var(--card)" stroke="var(--amber)"/>
+          <rect x="22" y="84" width="22" height="14" rx="3" fill="var(--amber)" opacity=".2"/><text x="24" y="95" fill="var(--amber)" font-size="7.5">ZWSP</text><text x="52" y="95" fill="var(--muted)">U+200B</text><text x="112" y="95" fill="var(--amber)">ZERO WIDTH SPACE</text>
+          <rect x="16" y="108" width="288" height="26" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="26" y="126" fill="var(--text)" font-size="13" font-family="system-ui,sans-serif">ที่</text><text x="52" y="125" fill="var(--muted)">0E17 0E48 0E35</text><text x="158" y="125" fill="var(--red)">marks in wrong order</text>
+        </g>
+        <rect x="16" y="142" width="120" height="7" rx="3.5" fill="var(--ink2)"/>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/unicode-inspector/">Unicode Inspector</a></h2>
+        <p>Paste text and see what is really in it: code points, invisible and look-alike characters, normalization, emoji and Thai mark order.</p>
+        <div class="meta"><div class="tags"><span>unicode</span><span>thai</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/unicode-inspector">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="test">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="18" width="288" height="20" rx="4" fill="var(--well)"/>
+          <text x="24" y="31" fill="var(--muted)">file</text><text x="150" y="31" fill="var(--muted)">lines</text><text x="232" y="31" fill="var(--muted)">uncovered</text>
+          <rect x="16" y="40" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="57" fill="var(--text)">src/orders.js</text>
+          <rect x="150" y="50" width="60" height="7" rx="3.5" fill="var(--ink2)"/><rect x="150" y="50" width="51" height="7" rx="3.5" fill="var(--green)"/><text x="232" y="57" fill="var(--red)" font-weight="700">300 lines</text>
+          <rect x="16" y="66" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="83" fill="var(--text)">src/price.js</text>
+          <rect x="150" y="76" width="60" height="7" rx="3.5" fill="var(--ink2)"/><rect x="150" y="76" width="37" height="7" rx="3.5" fill="var(--amber)"/><text x="232" y="83" fill="var(--text)">6 lines</text>
+          <rect x="16" y="98" width="288" height="44" rx="6" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="114" fill="var(--muted)">price.js</text><text x="80" y="114" fill="var(--text)">lines 8-9, 12-15</text>
+          <text x="24" y="130" fill="var(--muted)">never called</text><text x="100" y="130" fill="var(--red)">refund()</text>
+        </g>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/coverage-reader/">Coverage Reader</a></h2>
+        <p>Drop an lcov or Istanbul coverage report: see what to test next, uncovered ranges, a threshold check, before/after comparison and diff coverage.</p>
+        <div class="meta"><div class="tags"><span>lcov</span><span>coverage</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/coverage-reader">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="deps">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="11">
+          <rect x="16" y="18" width="92" height="28" rx="6" fill="var(--card)" stroke="var(--accent)"/><text x="28" y="37" fill="var(--text)" font-weight="700">^0.2.3</text>
+          <path d="M116 32h20m-6-6 6 6-6 6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="146" y="37" fill="var(--text)" font-size="10">&gt;=0.2.3 &lt;0.3.0-0</text>
+        </g>
+        <path d="M24 86h272" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M96 86h92" stroke="var(--green)" stroke-width="6" stroke-linecap="round"/>
+        <g font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle">
+          <circle cx="50" cy="86" r="4" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><text x="50" y="106" fill="var(--muted)">0.2.2</text>
+          <circle cx="96" cy="86" r="5" fill="var(--green)"/><text x="96" y="106" fill="var(--green)">0.2.3</text>
+          <circle cx="150" cy="86" r="5" fill="var(--green)"/><text x="150" y="106" fill="var(--green)">0.2.9</text>
+          <circle cx="204" cy="86" r="4" fill="var(--card)" stroke="var(--red)" stroke-width="1.5"/><text x="204" y="106" fill="var(--red)">0.3.0</text>
+          <circle cx="262" cy="86" r="4" fill="var(--card)" stroke="var(--red)" stroke-width="1.5"/><text x="262" y="106" fill="var(--red)">1.0.0</text>
+        </g>
+        <text x="16" y="136" font-family="system-ui,sans-serif" font-size="9.5" fill="var(--muted)">With a 0.x version, ^ only allows patch updates.</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/semver-range-checker/">Semver Range Checker</a></h2>
+        <p>Explain npm semver ranges: what ^, ~ and x-ranges expand to, which versions match, whether two ranges overlap, and what a package.json allows.</p>
+        <div class="meta"><div class="tags"><span>semver</span><span>npm</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/semver-range-checker">Source</a></div>
       </div>
     </article>
 
