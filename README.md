@@ -18,6 +18,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Git Conflict Reader](https://github.com/thiraphat-ps-dev/git-conflict-reader) | Read and resolve conflict markers, with plain-word sides for merge, rebase and stash |
 | [Workflow Graph](https://github.com/thiraphat-ps-dev/workflow-graph) | See a GitHub Actions workflow as a job graph, with expanded matrices and security checks |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
+| [Compose Graph](https://github.com/thiraphat-ps-dev/compose-graph) | See a docker-compose file as a service graph, with host ports, variables and checks |
 | [exports Resolver](https://github.com/thiraphat-ps-dev/exports-resolver) | See which file every import of a package resolves to in Node, bundlers and TypeScript |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
 | [Bundle Receipt](https://github.com/thiraphat-ps-dev/bundle-receipt) | A package.json as a shop receipt, priced by install size |
@@ -29,7 +30,7 @@ Each tool lives in its own repository. This repository only holds the index page
 
 ## Adding a tool
 
-Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `db`, `ci`, `css`, `deps`, `ai`).
+Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `db`, `ci` for Git, CI and Docker, `css`, `deps`, `ai`).
 
 ## License
 

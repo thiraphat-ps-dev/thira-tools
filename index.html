@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Thira Tools</title>
-<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
+<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
 <script>
 try { var t = localStorage.getItem('thira-tools:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -83,7 +83,7 @@ footer a{color:var(--muted)}
     <button type="button" data-filter="test" aria-pressed="false">Testing</button>
     <button type="button" data-filter="debug" aria-pressed="false">Debugging</button>
     <button type="button" data-filter="db" aria-pressed="false">Database</button>
-    <button type="button" data-filter="ci" aria-pressed="false">Git &amp; CI</button>
+    <button type="button" data-filter="ci" aria-pressed="false">Git, CI &amp; Docker</button>
     <button type="button" data-filter="css" aria-pressed="false">CSS</button>
     <button type="button" data-filter="deps" aria-pressed="false">Dependencies</button>
     <button type="button" data-filter="ai" aria-pressed="false">AI</button>
@@ -375,6 +375,30 @@ footer a{color:var(--muted)}
         <h2><a href="https://thiraphat-ps-dev.github.io/cascade-court/">Cascade Court</a></h2>
         <p>Paste HTML and CSS, click an element, and see which rule wins each property and why: layers, specificity, order, inheritance.</p>
         <div class="meta"><div class="tags"><span>css</span><span>cascade</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cascade-court">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="ci">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g fill="none" stroke-width="1.6">
+          <path d="M100 52C116 52 116 80 132 80" stroke="var(--green)"/><path d="M100 108C116 108 116 80 132 80" stroke="var(--ink)"/>
+          <path d="M214 80H236" stroke="var(--ink)"/>
+        </g>
+        <g font-family="system-ui,sans-serif" font-size="10" font-weight="600">
+          <rect x="16" y="38" width="84" height="28" rx="7" fill="var(--card)" stroke="var(--border)"/><text x="26" y="56" fill="var(--text)">db</text>
+          <rect x="70" y="44" width="24" height="16" rx="8" fill="var(--green)" opacity=".18"/><text x="78" y="56" fill="var(--green)">♥</text>
+          <rect x="16" y="94" width="84" height="28" rx="7" fill="var(--card)" stroke="var(--border)"/><text x="26" y="112" fill="var(--text)">cache</text>
+          <rect x="132" y="66" width="82" height="28" rx="7" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="142" y="84" fill="var(--text)">web</text>
+          <rect x="172" y="72" width="36" height="16" rx="8" fill="var(--accent)" opacity=".16"/><text x="177" y="84" fill="var(--accent)" font-size="9">:8080</text>
+          <rect x="236" y="66" width="70" height="28" rx="7" fill="var(--card)" stroke="var(--border)"/><text x="246" y="84" fill="var(--text)">worker</text>
+        </g>
+        <rect x="16" y="134" width="40" height="14" rx="7" fill="var(--amber)" opacity=".2"/><text x="22" y="144" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="var(--amber)">CHECK</text>
+        <text x="62" y="144" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--muted)">5432 open on every interface</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/compose-graph/">Compose Graph</a></h2>
+        <p>Paste a docker-compose.yml and .env: services in start order, host ports, variables filled in, and checks for port clashes, exposed databases and secrets.</p>
+        <div class="meta"><div class="tags"><span>docker</span><span>compose</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/compose-graph">Source</a></div>
       </div>
     </article>
 
