@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Thira Tools</title>
-<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, layout shifts, responsive images, z-index stacking, link previews, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
+<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, layout shifts, responsive images, z-index stacking, link previews, Content-Security-Policy, HTTP caching, font fallbacks, translation files, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
 <script>
 try { var t = localStorage.getItem('thira-tools:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -85,6 +85,8 @@ footer a{color:var(--muted)}
     <button type="button" data-filter="db" aria-pressed="false">Database</button>
     <button type="button" data-filter="ci" aria-pressed="false">Git, CI &amp; Docker</button>
     <button type="button" data-filter="perf" aria-pressed="false">Performance</button>
+    <button type="button" data-filter="sec" aria-pressed="false">Security</button>
+    <button type="button" data-filter="i18n" aria-pressed="false">i18n</button>
     <button type="button" data-filter="seo" aria-pressed="false">SEO</button>
     <button type="button" data-filter="css" aria-pressed="false">CSS</button>
     <button type="button" data-filter="deps" aria-pressed="false">Dependencies</button>
@@ -136,7 +138,7 @@ footer a{color:var(--muted)}
       </div>
     </article>
 
-    <article class="tool" data-tags="api debug">
+    <article class="tool" data-tags="api debug sec">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
         <g font-family="system-ui,sans-serif" font-size="10" font-weight="600">
           <rect x="16" y="56" width="78" height="40" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="28" y="80" fill="var(--text)">app.example</text>
@@ -403,6 +405,102 @@ footer a{color:var(--muted)}
         <h2><a href="https://thiraphat-ps-dev.github.io/srcset-picker/">Responsive Image Picker</a></h2>
         <p>Paste an img or picture tag and see which srcset file the browser picks at each viewport and pixel ratio, what it wastes, and the fix.</p>
         <div class="meta"><div class="tags"><span>srcset</span><span>sizes</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/srcset-picker">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="sec">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="18" width="288" height="44" rx="6" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="35" fill="var(--violet)">script-src</text><text x="88" y="35" fill="var(--text)">'nonce-abc' 'strict-dynamic'</text>
+          <text x="24" y="51" fill="var(--violet)">img-src</text><text x="88" y="51" fill="var(--text)">'self' cdn.example.net</text>
+          <rect x="16" y="72" width="288" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/>
+          <rect x="24" y="79" width="48" height="12" rx="6" fill="var(--green)" opacity=".18"/><text x="29" y="88" fill="var(--green)" font-weight="700" font-size="8">ALLOWED</text>
+          <text x="80" y="89" fill="var(--text)">cdn.example.net/logo.png</text>
+          <rect x="16" y="104" width="288" height="26" rx="6" fill="var(--card)" stroke="var(--red)"/>
+          <rect x="24" y="111" width="48" height="12" rx="6" fill="var(--red)" opacity=".18"/><text x="29" y="120" fill="var(--red)" font-weight="700" font-size="8">BLOCKED</text>
+          <text x="80" y="121" fill="var(--text)">inline script, no nonce</text>
+        </g>
+        <rect x="16" y="140" width="130" height="8" rx="4" fill="var(--ink2)"/>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/csp-explainer/">CSP Explainer</a></h2>
+        <p>Paste a Content-Security-Policy to see what each directive allows, test whether a resource would load, and get fixes.</p>
+        <div class="meta"><div class="tags"><span>csp</span><span>security</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/csp-explainer">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="perf">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="system-ui,sans-serif" font-size="9.5">
+          <text x="16" y="34" fill="var(--text)" font-weight="600">Browser</text>
+          <rect x="76" y="24" width="120" height="14" rx="4" fill="var(--green)"/><rect x="196" y="24" width="60" height="14" rx="4" fill="var(--amber)" opacity=".7"/>
+          <text x="82" y="34" fill="#fff" font-size="8.5">fresh 1 h</text><text x="200" y="34" fill="var(--text)" font-size="8.5">stale, revalidate</text>
+          <text x="16" y="70" fill="var(--text)" font-weight="600">CDN</text>
+          <rect x="76" y="60" width="180" height="14" rx="4" fill="var(--green)"/><rect x="256" y="60" width="48" height="14" rx="4" fill="var(--accent)" opacity=".5"/>
+          <text x="82" y="70" fill="#fff" font-size="8.5">fresh 1 day (s-maxage)</text>
+          <path d="M150 16v70" stroke="var(--red)" stroke-width="1.6"/><text x="154" y="94" fill="var(--red)" font-size="8.5">age 37 min</text>
+        </g>
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="108" width="288" height="36" rx="6" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="123" fill="var(--muted)">Cache-Control:</text><text x="112" y="123" fill="var(--text)">max-age=3600,</text>
+          <text x="112" y="136" fill="var(--text)">s-maxage=86400</text>
+        </g>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/cache-explainer/">Cache Explainer</a></h2>
+        <p>Paste HTTP response headers and see what the browser and a CDN cache, for how long, what happens when it goes stale, and the header to fix.</p>
+        <div class="meta"><div class="tags"><span>cache-control</span><span>http</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cache-explainer">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="perf">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-size="19">
+          <text x="18" y="46" font-family="Georgia,serif" fill="var(--text)">Weekend market</text>
+          <text x="18" y="46" font-family="Arial,sans-serif" fill="var(--red)" opacity=".45">Weekend market</text>
+          <text x="18" y="100" font-family="Georgia,serif" fill="var(--text)">Weekend market</text>
+          <text x="18" y="100" font-family="Georgia,serif" fill="var(--green)" opacity=".5" dx="1">Weekend market</text>
+        </g>
+        <g font-family="system-ui,sans-serif" font-size="9">
+          <text x="18" y="62" fill="var(--red)">plain fallback: 9.1% narrower</text>
+          <text x="18" y="116" fill="var(--green)">adjusted fallback: 0.5%</text>
+        </g>
+        <g font-family="ui-monospace,monospace" font-size="8.5">
+          <rect x="188" y="76" width="118" height="66" rx="6" fill="var(--card)" stroke="var(--border)"/>
+          <text x="196" y="92" fill="var(--violet)">size-adjust</text><text x="268" y="92" fill="var(--text)">109%</text>
+          <text x="196" y="108" fill="var(--violet)">ascent</text><text x="268" y="108" fill="var(--text)">84%</text>
+          <text x="196" y="124" fill="var(--violet)">descent</text><text x="268" y="124" fill="var(--text)">20%</text>
+        </g>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/font-fallback-matcher/">Font Fallback Matcher</a></h2>
+        <p>Drop a web font and get the size-adjust and ascent/descent overrides that make a local fallback match it, so text does not shift.</p>
+        <div class="meta"><div class="tags"><span>fonts</span><span>cls</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/font-fallback-matcher">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="i18n">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="18" width="288" height="20" rx="4" fill="var(--well)"/>
+          <text x="24" y="31" fill="var(--muted)">key</text><text x="118" y="31" fill="var(--muted)">en</text><text x="214" y="31" fill="var(--muted)">th</text>
+          <rect x="16" y="40" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="57" fill="var(--text)">cart.checkout</text><text x="118" y="57" fill="var(--text)">Check out</text>
+          <rect x="210" y="46" width="48" height="14" rx="7" fill="var(--red)" opacity=".18"/><text x="216" y="56" fill="var(--red)" font-size="8" font-weight="700">MISSING</text>
+          <rect x="16" y="66" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="83" fill="var(--text)">app.greeting</text><text x="118" y="83" fill="var(--text)">Hello, {name}</text><text x="214" y="83" fill="var(--amber)">{nmae}</text>
+          <rect x="16" y="92" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="109" fill="var(--text)">app.save</text><text x="118" y="109" fill="var(--text)">Save</text><text x="214" y="109" fill="var(--muted)">Save</text>
+          <text x="244" y="109" fill="var(--muted)" font-size="7.5">untranslated</text>
+        </g>
+        <rect x="16" y="128" width="60" height="8" rx="4" fill="var(--green)"/><rect x="76" y="128" width="30" height="8" rx="4" fill="var(--ink2)"/>
+        <text x="114" y="136" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">67% covered</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/locale-diff/">Locale Diff</a></h2>
+        <p>Compare translation files with the source language: missing keys, placeholder and plural mismatches, untranslated text, duplicate keys.</p>
+        <div class="meta"><div class="tags"><span>i18n</span><span>json · yaml · po</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/locale-diff">Source</a></div>
       </div>
     </article>
 
