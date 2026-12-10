@@ -7,6 +7,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | Tool | What it does |
 |---|---|
 | [GQL Inspector](https://github.com/thiraphat-ps-dev/gql-inspector) | Split a GraphQL cURL into query, variables and headers; view, search and diff JSON responses |
+| [HAR Lens](https://github.com/thiraphat-ps-dev/har-lens) | Read a HAR file as a waterfall with findings, and download a redacted copy |
 | [Type Trace](https://github.com/thiraphat-ps-dev/type-trace) | Read a long TypeScript error as a tree, root cause first |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
