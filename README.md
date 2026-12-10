@@ -9,6 +9,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [GQL Inspector](https://github.com/thiraphat-ps-dev/gql-inspector) | Split a GraphQL cURL into query, variables and headers; view, search and diff JSON responses |
 | [HAR Lens](https://github.com/thiraphat-ps-dev/har-lens) | Read a HAR file as a waterfall with findings, and download a redacted copy |
 | [Type Trace](https://github.com/thiraphat-ps-dev/type-trace) | Read a long TypeScript error as a tree, root cause first |
+| [tsconfig Resolver](https://github.com/thiraphat-ps-dev/tsconfig-resolver) | See the options a tsconfig extends chain really applies, with TypeScript 6 defaults and checks |
 | [Test Diff Reader](https://github.com/thiraphat-ps-dev/test-diff-reader) | Read Jest and Vitest failures by path, with invisible character differences spelled out |
 | [Stack Unminify](https://github.com/thiraphat-ps-dev/stack-unminify) | Map a production stack trace back to original files, lines and function names |
 | [Log Lens](https://github.com/thiraphat-ps-dev/log-lens) | Read JSON and text logs as a table, with a level timeline, field filters and one request end to end |
