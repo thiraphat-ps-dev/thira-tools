@@ -29,6 +29,10 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Unicode Inspector](https://github.com/thiraphat-ps-dev/unicode-inspector) | See the code points in a string: invisible and look-alike characters, normalization, Thai mark order |
 | [Coverage Reader](https://github.com/thiraphat-ps-dev/coverage-reader) | Read an lcov or Istanbul report: what to test next, thresholds, comparison, diff coverage |
 | [Semver Range Checker](https://github.com/thiraphat-ps-dev/semver-range-checker) | Explain npm semver ranges and check which versions match |
+| [Cookie Inspector](https://github.com/thiraphat-ps-dev/cookie-inspector) | Paste Set-Cookie headers and see whether each cookie is stored and sent with a given request, and why, plus the fixed line |
+| [OpenAPI Diff](https://github.com/thiraphat-ps-dev/openapi-diff) | Compare two OpenAPI documents: breaking changes by endpoint, a major-version verdict and a Markdown changelog |
+| [.env Diff](https://github.com/thiraphat-ps-dev/env-diff) | Compare .env.example with env files: missing keys, parsing traps per loader (Node, dotenv, Compose, Vite, Next.js) and leaked secrets |
+| [Cron Timeline](https://github.com/thiraphat-ps-dev/cron-timeline) | Explain cron expressions and see their next runs in any timezone, with DST, OR-day and step traps (cron, GitHub Actions, Kubernetes, Quartz) |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
 | [Compose Graph](https://github.com/thiraphat-ps-dev/compose-graph) | See a docker-compose file as a service graph, with host ports, variables and checks |
 | [exports Resolver](https://github.com/thiraphat-ps-dev/exports-resolver) | See which file every import of a package resolves to in Node, bundlers and TypeScript |

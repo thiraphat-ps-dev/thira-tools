@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Thira Tools</title>
-<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, layout shifts, responsive images, z-index stacking, link previews, Content-Security-Policy, HTTP caching, font fallbacks, translation files, accessibility structure, Unicode text, test coverage, semver ranges, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
+<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, layout shifts, responsive images, z-index stacking, link previews, Content-Security-Policy, HTTP caching, font fallbacks, translation files, accessibility structure, Unicode text, test coverage, semver ranges, cookies, .env files, cron schedules, OpenAPI changes, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
 <script>
 try { var t = localStorage.getItem('thira-tools:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -594,6 +594,69 @@ footer a{color:var(--muted)}
         <h2><a href="https://thiraphat-ps-dev.github.io/semver-range-checker/">Semver Range Checker</a></h2>
         <p>Explain npm semver ranges: what ^, ~ and x-ranges expand to, which versions match, whether two ranges overlap, and what a package.json allows.</p>
         <div class="meta"><div class="tags"><span>semver</span><span>npm</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/semver-range-checker">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="api debug sec">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="var(--well)"/><rect x="14" y="14" width="292" height="132" rx="10" fill="var(--card)" stroke="var(--border)"/><rect x="26" y="26" width="132" height="10" rx="3" fill="var(--ink)"/><rect x="26" y="41" width="200" height="6" rx="3" fill="var(--muted)" opacity=".5"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10"><rect x="26" y="58" width="268" height="22" rx="5" fill="var(--well)"/><text x="34" y="73" fill="var(--text)">session_id</text><rect x="196" y="63" width="44" height="12" rx="6" fill="var(--green)"/><rect x="244" y="63" width="42" height="12" rx="6" fill="var(--green)" opacity=".6"/><rect x="26" y="85" width="268" height="22" rx="5" fill="var(--well)"/><text x="34" y="100" fill="var(--text)">__Host-csrf</text><rect x="196" y="90" width="44" height="12" rx="6" fill="var(--green)"/><rect x="244" y="90" width="42" height="12" rx="6" fill="var(--amber)"/><rect x="26" y="112" width="268" height="22" rx="5" fill="var(--well)"/><text x="34" y="127" fill="var(--text)">consent</text><text x="92" y="127" fill="var(--violet)">SameSite=None</text><rect x="196" y="117" width="90" height="12" rx="6" fill="var(--red)"/></g><circle cx="282" cy="31" r="9" fill="var(--accent)"/><circle cx="279" cy="29" r="1.6" fill="var(--ink2)"/><circle cx="285" cy="33" r="1.6" fill="var(--ink2)"/></svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/cookie-inspector/">Cookie Inspector</a></h2>
+        <p>Paste Set-Cookie headers and see whether the browser stores each cookie, whether a given request sends it and why (SameSite, Domain, Path, Secure, prefixes, CHIPS), what document.cookie shows, and the corrected line.</p>
+        <div class="meta"><div class="tags"><span>cookies</span><span>samesite</span><span>security</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cookie-inspector">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="api">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect width="320" height="160" fill="var(--card)"/>
+        <rect x="14" y="14" width="92" height="62" rx="6" fill="var(--well)" stroke="var(--border)"/>
+        <rect x="22" y="23" width="40" height="5" rx="2" fill="var(--muted)"/>
+        <rect x="28" y="34" width="56" height="4" rx="2" fill="var(--ink2)"/>
+        <rect x="28" y="43" width="46" height="4" rx="2" fill="var(--red)"/>
+        <rect x="28" y="52" width="60" height="4" rx="2" fill="var(--ink2)"/>
+        <rect x="28" y="61" width="38" height="4" rx="2" fill="var(--ink2)"/>
+        <path d="M112 45h14m-5-5 5 5-5 5" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="132" y="14" width="92" height="62" rx="6" fill="var(--well)" stroke="var(--border)"/>
+        <rect x="140" y="23" width="40" height="5" rx="2" fill="var(--muted)"/>
+        <rect x="146" y="34" width="56" height="4" rx="2" fill="var(--ink2)"/>
+        <rect x="146" y="43" width="50" height="4" rx="2" fill="var(--green)"/>
+        <rect x="146" y="52" width="60" height="4" rx="2" fill="var(--ink2)"/>
+        <rect x="146" y="61" width="44" height="4" rx="2" fill="var(--amber)"/>
+        <rect x="236" y="14" width="70" height="62" rx="8" fill="var(--red)" opacity=".14"/>
+        <text x="271" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="var(--red)">MAJOR</text>
+        <text x="271" y="58" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="var(--muted)">1.4 → 2.0</text>
+        <rect x="14" y="88" width="292" height="60" rx="6" fill="var(--well)" stroke="var(--border)"/>
+        <rect x="22" y="96" width="26" height="9" rx="3" fill="var(--accent)" opacity=".25"/>
+        <rect x="54" y="98" width="70" height="5" rx="2" fill="var(--ink)"/>
+        <rect x="22" y="112" width="44" height="8" rx="4" fill="var(--red)"/>
+        <rect x="72" y="113" width="150" height="5" rx="2" fill="var(--text)"/>
+        <rect x="22" y="125" width="44" height="8" rx="4" fill="var(--green)"/>
+        <rect x="72" y="126" width="120" height="5" rx="2" fill="var(--text)"/>
+        <rect x="22" y="138" width="44" height="6" rx="3" fill="var(--violet)"/>
+        <rect x="72" y="138" width="96" height="5" rx="2" fill="var(--muted)"/>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/openapi-diff/">OpenAPI Diff</a></h2>
+        <p>Compare two OpenAPI documents (3.0, 3.1 or Swagger 2.0, JSON or YAML) and see every change by endpoint, marked breaking, non-breaking or info with the reason, whether you need a major version, and a Markdown changelog for the PR.</p>
+        <div class="meta"><div class="tags"><span>openapi</span><span>api</span><span>breaking changes</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/openapi-diff">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="ci sec">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="var(--well)"/><rect x="16" y="14" width="288" height="132" rx="8" fill="var(--card)" stroke="var(--border)"/><rect x="16" y="14" width="288" height="22" rx="8" fill="var(--ink2)"/><rect x="16" y="28" width="288" height="8" fill="var(--ink2)"/><text x="26" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">KEY</text><text x="128" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">.example</text><text x="186" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">.env</text><text x="242" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">.prod</text><g font-family="ui-monospace,monospace" font-size="9" fill="var(--text)"><text x="26" y="54">DATABASE_URL</text><text x="26" y="76">API_KEY</text><text x="26" y="98">VITE_TOKEN</text><text x="26" y="120">REDIS_URL</text></g><g fill="var(--muted)" opacity=".35"><rect x="128" y="47" width="40" height="9" rx="4.5"/><rect x="128" y="69" width="40" height="9" rx="4.5"/><rect x="128" y="113" width="40" height="9" rx="4.5"/></g><rect x="186" y="47" width="34" height="9" rx="4.5" fill="var(--green)"/><rect x="242" y="47" width="34" height="9" rx="4.5" fill="var(--amber)"/><rect x="186" y="69" width="34" height="9" rx="4.5" fill="var(--green)"/><rect x="242" y="69" width="34" height="9" rx="4.5" fill="var(--red)"/><rect x="186" y="91" width="34" height="9" rx="4.5" fill="var(--violet)"/><rect x="242" y="91" width="34" height="9" rx="4.5" fill="var(--red)"/><rect x="186" y="113" width="34" height="9" rx="4.5" fill="var(--accent)"/><rect x="242" y="113" width="34" height="9" rx="4.5" fill="var(--amber)"/><line x1="16" y1="63" x2="304" y2="63" stroke="var(--border)"/><line x1="16" y1="85" x2="304" y2="85" stroke="var(--border)"/><line x1="16" y1="107" x2="304" y2="107" stroke="var(--border)"/><text x="26" y="139" font-family="ui-monospace,monospace" font-size="8" fill="var(--ink)">PW=abc#123 → "abc"</text></svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/env-diff/">.env Diff</a></h2>
+        <p>Compare .env.example with your env files: missing and extra keys, placeholders, lines Node, dotenv, Compose, Vite or Next.js read differently than they look, and secrets that leaked into the example or client keys.</p>
+        <div class="meta"><div class="tags"><span>dotenv</span><span>vite</span><span>compose</span><span>secrets</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/env-diff">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="ci">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="var(--well)"/><rect x="16" y="14" width="288" height="132" rx="10" fill="var(--card)" stroke="var(--border)"/><rect x="28" y="26" width="120" height="16" rx="4" fill="var(--ink)"/><text x="36" y="38" font-family="ui-monospace,monospace" font-size="10" fill="var(--card)">30 2 * * *</text><rect x="156" y="28" width="60" height="12" rx="6" fill="var(--violet)" opacity=".85"/><rect x="28" y="52" width="264" height="10" rx="3" fill="var(--well)"/><g fill="var(--accent)"><rect x="40" y="52" width="3" height="10"/><rect x="76" y="52" width="3" height="10"/><rect x="112" y="52" width="3" height="10"/><rect x="184" y="52" width="3" height="10"/><rect x="220" y="52" width="3" height="10"/><rect x="256" y="52" width="3" height="10"/></g><rect x="148" y="49" width="4" height="16" rx="1" fill="var(--amber)"/><rect x="28" y="72" width="264" height="10" rx="3" fill="var(--well)"/><g fill="var(--green)"><rect x="60" y="72" width="3" height="10"/><rect x="150" y="72" width="3" height="10"/><rect x="240" y="72" width="3" height="10"/></g><rect x="149" y="69" width="5" height="16" rx="1" fill="var(--red)"/><g fill="var(--accent)" opacity=".75"><rect x="28" y="96" width="9" height="9" rx="2"/><rect x="40" y="96" width="9" height="9" rx="2" opacity=".4"/><rect x="52" y="96" width="9" height="9" rx="2"/><rect x="28" y="108" width="9" height="9" rx="2" opacity=".4"/><rect x="40" y="108" width="9" height="9" rx="2"/><rect x="52" y="108" width="9" height="9" rx="2" opacity=".4"/><rect x="28" y="120" width="9" height="9" rx="2"/><rect x="40" y="120" width="9" height="9" rx="2" opacity=".4"/><rect x="52" y="120" width="9" height="9" rx="2"/></g><rect x="76" y="96" width="216" height="34" rx="6" fill="var(--well)" stroke="var(--amber)"/><text x="86" y="110" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="var(--text)">02:30 does not exist</text><text x="86" y="123" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">cron runs it at 03:00 instead</text><rect x="232" y="28" width="60" height="12" rx="6" fill="var(--ink2)"/></svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/cron-timeline/">Cron Timeline</a></h2>
+        <p>Paste cron expressions and see them explained, their next runs in any timezone, DST gaps and repeats, collisions, and the classic traps.</p>
+        <div class="meta"><div class="tags"><span>cron</span><span>timezones</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cron-timeline">Source</a></div>
       </div>
     </article>
 
