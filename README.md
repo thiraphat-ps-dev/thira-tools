@@ -11,6 +11,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Type Trace](https://github.com/thiraphat-ps-dev/type-trace) | Read a long TypeScript error as a tree, root cause first |
 | [Test Diff Reader](https://github.com/thiraphat-ps-dev/test-diff-reader) | Read Jest and Vitest failures by path, with invisible character differences spelled out |
 | [Stack Unminify](https://github.com/thiraphat-ps-dev/stack-unminify) | Map a production stack trace back to original files, lines and function names |
+| [Log Lens](https://github.com/thiraphat-ps-dev/log-lens) | Read JSON and text logs as a table, with a level timeline, field filters and one request end to end |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
 | [Bundle Receipt](https://github.com/thiraphat-ps-dev/bundle-receipt) | A package.json as a shop receipt, priced by install size |
