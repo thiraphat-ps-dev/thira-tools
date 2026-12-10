@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Thira Tools</title>
-<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, GitHub Actions workflows, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
+<meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, GitHub Actions workflows, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
 <script>
 try { var t = localStorage.getItem('thira-tools:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -68,7 +68,7 @@ footer a{color:var(--muted)}
   <header>
     <div>
       <h1>Thira <span>Tools</span></h1>
-      <p class="lede">Small tools for the things developers squint at: HAR files, minified stack traces, JSON logs, failing test diffs, CI workflows, long TypeScript errors, tsconfig chains, the CSS cascade. Paste it in, read it plainly.</p>
+      <p class="lede">Small tools for the things developers squint at: CORS errors, HAR files, minified stack traces, JSON logs, failing test diffs, CI workflows, long TypeScript errors, tsconfig chains, the CSS cascade. Paste it in, read it plainly.</p>
       <p class="promise"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.8v3.9c0 3.2 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.6 5.5-6.8V3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>One HTML file each. Runs in your browser. Nothing you paste is uploaded.</p>
     </div>
     <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
@@ -130,6 +130,29 @@ footer a{color:var(--muted)}
         <h2><a href="https://thiraphat-ps-dev.github.io/har-lens/">HAR Lens</a></h2>
         <p>Drop a .har file from DevTools: a waterfall, the slow, failed, large and repeated requests, and a redacted copy safe to share.</p>
         <div class="meta"><div class="tags"><span>har</span><span>network</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/har-lens">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="api debug">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="system-ui,sans-serif" font-size="10" font-weight="600">
+          <rect x="16" y="56" width="78" height="40" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="28" y="80" fill="var(--text)">app.example</text>
+          <rect x="226" y="56" width="78" height="40" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="236" y="80" fill="var(--text)">api.example</text>
+        </g>
+        <path d="M98 66h120" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <text x="132" y="60" font-family="ui-monospace,monospace" font-size="9" fill="var(--muted)">OPTIONS</text>
+        <path d="M222 86H104" stroke="var(--red)" stroke-width="1.8"/><path d="M110 80l-7 6 7 6" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+        <circle cx="160" cy="86" r="9" fill="var(--card)" stroke="var(--red)" stroke-width="1.8"/><path d="M156 82l8 8m0-8l-8 8" stroke="var(--red)" stroke-width="1.8"/>
+        <rect x="16" y="112" width="288" height="34" rx="6" fill="var(--card)" stroke="var(--border)"/>
+        <rect x="16" y="112" width="4" height="34" fill="var(--red)"/>
+        <text x="28" y="126" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--text)">Method PATCH is not allowed by</text>
+        <text x="28" y="138" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--text)">Access-Control-Allow-Methods</text>
+        <rect x="16" y="18" width="98" height="22" rx="11" fill="var(--green)" opacity=".18"/><text x="26" y="33" font-family="ui-monospace,monospace" font-size="9" fill="var(--green)">+ Allow-Methods</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/cors-debugger/">CORS Debugger</a></h2>
+        <p>Paste a request and its response headers, or a HAR file, and see why the browser blocks it: the failing check, the console error, and the headers that fix it.</p>
+        <div class="meta"><div class="tags"><span>cors</span><span>http</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cors-debugger">Source</a></div>
       </div>
     </article>
 
