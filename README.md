@@ -17,6 +17,10 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [EXPLAIN Visualizer](https://github.com/thiraphat-ps-dev/explain-visualizer) | Read a PostgreSQL plan by self time, bad row estimates and disk spills |
 | [Git Conflict Reader](https://github.com/thiraphat-ps-dev/git-conflict-reader) | Read and resolve conflict markers, with plain-word sides for merge, rebase and stash |
 | [Workflow Graph](https://github.com/thiraphat-ps-dev/workflow-graph) | See a GitHub Actions workflow as a job graph, with expanded matrices and security checks |
+| [Layout Shift Inspector](https://github.com/thiraphat-ps-dev/layout-shift-inspector) | Record layout shifts and see the CLS score, what moved and what caused it |
+| [Responsive Image Picker](https://github.com/thiraphat-ps-dev/srcset-picker) | See which srcset file the browser picks at each viewport and pixel ratio |
+| [Stacking Context Debugger](https://github.com/thiraphat-ps-dev/stacking-context) | See why a z-index is not working: stacking contexts, paint order, who wins |
+| [Meta & OG Preview](https://github.com/thiraphat-ps-dev/meta-preview) | See how a link looks on Google, Facebook, X, LINE and others, and the tags to fix |
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
 | [Compose Graph](https://github.com/thiraphat-ps-dev/compose-graph) | See a docker-compose file as a service graph, with host ports, variables and checks |
 | [exports Resolver](https://github.com/thiraphat-ps-dev/exports-resolver) | See which file every import of a package resolves to in Node, bundlers and TypeScript |
@@ -30,7 +34,7 @@ Each tool lives in its own repository. This repository only holds the index page
 
 ## Adding a tool
 
-Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `db`, `ci` for Git, CI and Docker, `css`, `deps`, `ai`).
+Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `db`, `ci` for Git, CI and Docker, `perf`, `seo`, `css`, `deps`, `ai`).
 
 ## License
 
