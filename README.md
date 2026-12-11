@@ -36,6 +36,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Cascade Court](https://github.com/thiraphat-ps-dev/cascade-court) | See which CSS rule wins each property and why |
 | [Compose Graph](https://github.com/thiraphat-ps-dev/compose-graph) | See a docker-compose file as a service graph, with host ports, variables and checks |
 | [exports Resolver](https://github.com/thiraphat-ps-dev/exports-resolver) | See which file every import of a package resolves to in Node, bundlers and TypeScript |
+| [ERESOLVE Reader](https://github.com/thiraphat-ps-dev/eresolve-reader) | Read an npm peer dependency conflict: who wants which version, and the fixes, safest first |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
 | [Bundle Receipt](https://github.com/thiraphat-ps-dev/bundle-receipt) | A package.json as a shop receipt, priced by install size |
 | [Session Timeline](https://github.com/thiraphat-ps-dev/session-timeline) | See where a Claude Code session spent its time |
