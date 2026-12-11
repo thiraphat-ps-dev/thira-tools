@@ -40,6 +40,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
 | [Bundle Receipt](https://github.com/thiraphat-ps-dev/bundle-receipt) | A package.json as a shop receipt, priced by install size |
 | [Session Timeline](https://github.com/thiraphat-ps-dev/session-timeline) | See where a Claude Code session spent its time |
+| [Flow Board](https://github.com/thiraphat-ps-dev/flow-board) | A keyboard-first kanban board with WIP limits, cycle time and cards that block cards |
 | [Pixel Portrait](https://github.com/thiraphat-ps-dev/pixel-portrait) | Turn a photo into a pixel-art avatar |
 | [Commit City](https://github.com/thiraphat-ps-dev/commit-city) | Your GitHub contributions as a pixel city at night |
 
