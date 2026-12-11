@@ -6,6 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Thira Tools</title>
 <meta name="description" content="Small developer tools that run entirely in your browser: read GraphQL traffic, CORS errors, HAR files, long TypeScript errors, failing test diffs, minified stack traces, JSON logs, PostgreSQL query plans, GitHub Actions workflows, Git merge conflicts, layout shifts, responsive images, z-index stacking, link previews, Content-Security-Policy, HTTP caching, font fallbacks, translation files, accessibility structure, Unicode text, test coverage, semver ranges, cookies, .env files, cron schedules, OpenAPI changes, docker-compose files, package.json exports, tsconfig extends chains, the CSS cascade, lockfile diffs and more. One HTML file each, nothing you paste leaves the page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thira Tools">
+<meta property="og:description" content="Small developer tools that run entirely in your browser. One HTML file each, nothing you paste is uploaded.">
+<meta property="og:url" content="https://thiraphat-ps-dev.github.io/thira-tools/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://thiraphat-ps-dev.github.io/thira-tools/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23257de0'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
 try { var t = localStorage.getItem('thira-tools:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -36,8 +43,20 @@ h1 span{color:var(--accent)}
 .promise svg{flex:none;color:var(--green)}
 .theme{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center}
 .theme:hover{background:var(--well)}
-.theme:focus-visible,.filters button:focus-visible,.tool a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 20px}
+.theme:focus-visible,.filters button:focus-visible,.src:focus-visible,.empty button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tool h2 a:focus-visible{outline:none}
+.tool:has(h2 a:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.search{display:flex;align-items:center;gap:10px;margin:32px 0 0;padding:0 14px;height:46px;max-width:460px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--muted)}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.search svg{flex:none}
+.search input{flex:1;height:100%;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:16px}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{display:none}
+.search kbd{flex:none;font:12px/1 var(--mono);padding:4px 7px;border:1px solid var(--border);border-radius:6px;color:var(--muted)}
+.search:focus-within kbd{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.filters .n{margin-left:6px;font-size:12px;opacity:.6}
+.count{margin:0 0 14px;font-size:13px;color:var(--muted)}
 .filters button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
 .filters button:hover{background:var(--well)}
 .filters button[aria-pressed="true"]{background:var(--text);color:var(--page);border-color:var(--text)}
@@ -45,7 +64,14 @@ h1 span{color:var(--accent)}
 .tool{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .tool:hover{transform:translateY(-2px);box-shadow:0 10px 28px #0000001a}
 .tool[hidden]{display:none}
-.shot{display:block;width:100%;aspect-ratio:2/1;background:var(--well);border-bottom:1px solid var(--border)}
+.tool{--c:var(--accent)}
+.tool[data-tags^="api"],.tool[data-tags^="i18n"]{--c:var(--teal)}
+.tool[data-tags^="test"],.tool[data-tags^="a11y"]{--c:var(--green)}
+.tool[data-tags^="debug"],.tool[data-tags^="sec"]{--c:var(--red)}
+.tool[data-tags^="db"],.tool[data-tags^="perf"],.tool[data-tags^="deps"]{--c:var(--amber)}
+.tool[data-tags^="ci"],.tool[data-tags^="css"],.tool[data-tags^="ai"]{--c:var(--violet)}
+.shot{display:block;width:100%;aspect-ratio:2/1;border-bottom:1px solid var(--border);background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--c) 26%,transparent) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(155deg,color-mix(in srgb,var(--c) 16%,var(--well)),var(--well) 75%)}
+.tool:hover h2 a{color:var(--accent)}
 .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
 .tool h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
 .tool h2 a{text-decoration:none}
@@ -60,6 +86,10 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 footer a{color:var(--muted)}
 .empty{color:var(--muted);padding:24px 0}
+.empty button{font:inherit;color:var(--accent);background:none;border:0;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
+.also[hidden]{display:none}
+@media (max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters button{flex:none;white-space:nowrap}}
+@media (pointer:coarse){.search kbd{display:none}}
 @media (prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
 </style>
 </head>
@@ -75,6 +105,12 @@ footer a{color:var(--muted)}
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
   </header>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="q" placeholder="Search tools" aria-label="Search tools" autocomplete="off" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
 
   <nav class="filters" aria-label="Filter tools">
     <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -93,24 +129,33 @@ footer a{color:var(--muted)}
     <button type="button" data-filter="deps" aria-pressed="false">Dependencies</button>
     <button type="button" data-filter="ai" aria-pressed="false">AI</button>
   </nav>
+  <p class="count" id="count" role="status"></p>
 
   <section class="grid" id="tools" aria-label="Developer tools">
 
     <article class="tool" data-tags="api">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
-        <rect x="20" y="20" width="160" height="120" rx="8" fill="var(--card)" stroke="var(--border)"/>
-        <rect x="190" y="20" width="110" height="120" rx="8" fill="var(--card)" stroke="var(--border)"/>
-        <rect x="32" y="34" width="36" height="7" rx="3.5" fill="var(--violet)"/><rect x="72" y="34" width="54" height="7" rx="3.5" fill="var(--text)" opacity=".7"/>
-        <rect x="44" y="50" width="40" height="7" rx="3.5" fill="var(--text)" opacity=".7"/><rect x="88" y="50" width="30" height="7" rx="3.5" fill="var(--amber)"/>
-        <rect x="56" y="66" width="62" height="7" rx="3.5" fill="var(--text)" opacity=".55"/>
-        <rect x="56" y="82" width="44" height="7" rx="3.5" fill="var(--text)" opacity=".55"/>
-        <rect x="56" y="98" width="70" height="7" rx="3.5" fill="var(--teal)"/>
-        <rect x="44" y="114" width="10" height="7" rx="3.5" fill="var(--text)" opacity=".7"/>
-        <text x="202" y="42" font-family="ui-monospace,monospace" font-size="12" fill="var(--muted)">{</text>
-        <rect x="214" y="52" width="34" height="7" rx="3.5" fill="var(--accent)"/><rect x="252" y="52" width="36" height="7" rx="3.5" fill="var(--green)"/>
-        <rect x="214" y="68" width="26" height="7" rx="3.5" fill="var(--accent)"/><rect x="244" y="68" width="20" height="7" rx="3.5" fill="var(--red)"/>
-        <rect x="214" y="84" width="40" height="7" rx="3.5" fill="var(--accent)"/><rect x="258" y="84" width="30" height="7" rx="3.5" fill="var(--ink)"/>
-        <text x="202" y="112" font-family="ui-monospace,monospace" font-size="12" fill="var(--muted)">}</text>
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="16" width="158" height="128" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="26" y="36" fill="var(--text)"><tspan fill="var(--violet)">query</tspan> Cart(<tspan fill="var(--amber)">$id</tspan>: ID!) {</text>
+          <text x="37" y="51" fill="var(--text)">cart(id: <tspan fill="var(--amber)">$id</tspan>) {</text>
+          <text x="48" y="66" fill="var(--teal)">items <tspan fill="var(--text)">{</tspan> qty price <tspan fill="var(--text)">}</tspan></text>
+          <text x="48" y="81" fill="var(--teal)">total</text>
+          <text x="37" y="96" fill="var(--text)">}</text>
+          <text x="26" y="111" fill="var(--text)">}</text>
+          <rect x="26" y="120" width="138" height="16" rx="8" fill="var(--well)"/>
+          <text x="34" y="131" font-size="8" fill="var(--muted)">auth: Bearer ••••••••••</text>
+          <rect x="184" y="16" width="120" height="128" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="194" y="33" font-size="7.5" fill="var(--muted)">VARIABLES</text>
+          <text x="194" y="49" fill="var(--text)">{ <tspan fill="var(--accent)">"id"</tspan>: <tspan fill="var(--green)">"c_42"</tspan> }</text>
+          <path d="M184 60h120" stroke="var(--border)"/>
+          <text x="194" y="76" font-size="7.5" fill="var(--muted)">RESPONSE DIFF</text>
+          <text x="204" y="93" fill="var(--text)"><tspan fill="var(--accent)">"qty"</tspan>: 2</text>
+          <rect x="185" y="100" width="118" height="16" fill="var(--red)" opacity=".16"/>
+          <text x="192" y="111" fill="var(--red)">- "total": 420</text>
+          <rect x="185" y="116" width="118" height="16" fill="var(--green)" opacity=".16"/>
+          <text x="192" y="127" fill="var(--green)">+ "total": 460</text>
+        </g>
       </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/gql-inspector/">GQL Inspector</a></h2>
@@ -164,16 +209,22 @@ footer a{color:var(--muted)}
 
     <article class="tool" data-tags="ts">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
-        <rect x="20" y="18" width="280" height="34" rx="8" fill="var(--card)" stroke="var(--red)" stroke-width="1.5"/>
-        <circle cx="38" cy="35" r="6" fill="var(--red)"/>
-        <rect x="52" y="31" width="30" height="8" rx="4" fill="var(--red)" opacity=".8"/><rect x="88" y="31" width="70" height="8" rx="4" fill="var(--text)" opacity=".65"/>
-        <rect x="170" y="31" width="40" height="8" rx="4" fill="var(--green)" opacity=".9"/><rect x="216" y="31" width="66" height="8" rx="4" fill="var(--text)" opacity=".65"/>
-        <path d="M44 62v78M44 82h22M44 112h22M44 140h22M86 92v10h14" fill="none" stroke="var(--ink)" stroke-width="2"/>
-        <rect x="70" y="77" width="90" height="10" rx="5" fill="var(--text)" opacity=".5"/>
-        <rect x="104" y="97" width="70" height="10" rx="5" fill="var(--text)" opacity=".4"/>
-        <rect x="70" y="107" width="110" height="10" rx="5" fill="var(--text)" opacity=".5"/>
-        <rect x="70" y="135" width="60" height="10" rx="5" fill="var(--text)" opacity=".5"/><rect x="136" y="134" width="38" height="12" rx="6" fill="var(--ink2)" stroke="var(--ink)"/>
-        <text x="155" y="143" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="var(--muted)">…</text>
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="16" width="288" height="32" rx="8" fill="var(--card)" stroke="var(--red)" stroke-width="1.5"/>
+          <rect x="24" y="24" width="44" height="16" rx="8" fill="var(--red)" opacity=".18"/><text x="46" y="35" text-anchor="middle" fill="var(--red)" font-weight="700" font-size="8">TS2322</text>
+          <text x="76" y="35.5" fill="var(--text)">zip: string is not assignable to number</text>
+          <path d="M30 58v8h8M44 78v8h8M58 98v8h8M72 118v8h8" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="42" y="69" fill="var(--text)">Props</text>
+          <text x="56" y="89" fill="var(--text)">user</text>
+          <text x="70" y="109" fill="var(--text)">address</text>
+          <rect x="116" y="99" width="76" height="14" rx="7" fill="var(--ink2)"/><text x="154" y="109" text-anchor="middle" font-size="8" fill="var(--muted)">{ … 12 more }</text>
+          <rect x="80" y="118" width="224" height="18" rx="5" fill="var(--red)" opacity=".12"/>
+          <text x="86" y="130" fill="var(--red)" font-weight="700">zip</text>
+          <text x="112" y="130" fill="var(--red)">string</text>
+          <path d="M152 127h14m-5-4 5 4-5 4" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="174" y="130" fill="var(--green)">number</text>
+          <text x="296" y="130" text-anchor="end" font-size="8" fill="var(--muted)">root cause</text>
+        </g>
       </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/type-trace/">Type Trace</a></h2>
@@ -598,61 +649,95 @@ footer a{color:var(--muted)}
     </article>
 
     <article class="tool" data-tags="api debug sec">
-      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="var(--well)"/><rect x="14" y="14" width="292" height="132" rx="10" fill="var(--card)" stroke="var(--border)"/><rect x="26" y="26" width="132" height="10" rx="3" fill="var(--ink)"/><rect x="26" y="41" width="200" height="6" rx="3" fill="var(--muted)" opacity=".5"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10"><rect x="26" y="58" width="268" height="22" rx="5" fill="var(--well)"/><text x="34" y="73" fill="var(--text)">session_id</text><rect x="196" y="63" width="44" height="12" rx="6" fill="var(--green)"/><rect x="244" y="63" width="42" height="12" rx="6" fill="var(--green)" opacity=".6"/><rect x="26" y="85" width="268" height="22" rx="5" fill="var(--well)"/><text x="34" y="100" fill="var(--text)">__Host-csrf</text><rect x="196" y="90" width="44" height="12" rx="6" fill="var(--green)"/><rect x="244" y="90" width="42" height="12" rx="6" fill="var(--amber)"/><rect x="26" y="112" width="268" height="22" rx="5" fill="var(--well)"/><text x="34" y="127" fill="var(--text)">consent</text><text x="92" y="127" fill="var(--violet)">SameSite=None</text><rect x="196" y="117" width="90" height="12" rx="6" fill="var(--red)"/></g><circle cx="282" cy="31" r="9" fill="var(--accent)"/><circle cx="279" cy="29" r="1.6" fill="var(--ink2)"/><circle cx="285" cy="33" r="1.6" fill="var(--ink2)"/></svg>
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="16" width="288" height="20" rx="4" fill="var(--well)"/>
+          <text x="24" y="29" fill="var(--muted)">cookie</text><text x="150" y="29" fill="var(--muted)">stored</text><text x="226" y="29" fill="var(--muted)">sent</text>
+          <rect x="16" y="38" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="55" fill="var(--text)">session_id</text><rect x="148" y="44" width="48" height="14" rx="7" fill="var(--green)" opacity=".18"/><text x="172" y="54" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--green)">STORED</text><rect x="224" y="44" width="36" height="14" rx="7" fill="var(--green)" opacity=".18"/><text x="242" y="54" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--green)">SENT</text>
+          <rect x="16" y="64" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="81" fill="var(--text)">__Host-csrf</text><rect x="148" y="70" width="48" height="14" rx="7" fill="var(--green)" opacity=".18"/><text x="172" y="80" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--green)">STORED</text><rect x="224" y="70" width="58" height="14" rx="7" fill="var(--amber)" opacity=".18"/><text x="253" y="80" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--amber)">NOT SENT</text>
+          <rect x="16" y="90" width="288" height="26" fill="var(--card)" stroke="var(--red)"/>
+          <text x="24" y="107" fill="var(--text)">consent</text><rect x="148" y="96" width="58" height="14" rx="7" fill="var(--red)" opacity=".18"/><text x="177" y="106" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--red)">REJECTED</text><text x="226" y="107" fill="var(--muted)">n/a</text>
+          <text x="16" y="138" fill="var(--muted)"><tspan fill="var(--violet)">SameSite=None</tspan> needs</text>
+          <rect x="128" y="127" width="62" height="16" rx="8" fill="var(--green)" opacity=".18"/><text x="159" y="138" text-anchor="middle" fill="var(--green)">+ Secure</text>
+        </g>
+      </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/cookie-inspector/">Cookie Inspector</a></h2>
-        <p>Paste Set-Cookie headers and see whether the browser stores each cookie, whether a given request sends it and why (SameSite, Domain, Path, Secure, prefixes, CHIPS), what document.cookie shows, and the corrected line.</p>
-        <div class="meta"><div class="tags"><span>cookies</span><span>samesite</span><span>security</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cookie-inspector">Source</a></div>
+        <p>Paste Set-Cookie headers and see whether the browser stores each cookie, whether a request sends it and why, and the corrected line.</p>
+        <div class="meta"><div class="tags"><span>cookies</span><span>samesite</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/cookie-inspector">Source</a></div>
       </div>
     </article>
 
     <article class="tool" data-tags="api">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
-        <rect width="320" height="160" fill="var(--card)"/>
-        <rect x="14" y="14" width="92" height="62" rx="6" fill="var(--well)" stroke="var(--border)"/>
-        <rect x="22" y="23" width="40" height="5" rx="2" fill="var(--muted)"/>
-        <rect x="28" y="34" width="56" height="4" rx="2" fill="var(--ink2)"/>
-        <rect x="28" y="43" width="46" height="4" rx="2" fill="var(--red)"/>
-        <rect x="28" y="52" width="60" height="4" rx="2" fill="var(--ink2)"/>
-        <rect x="28" y="61" width="38" height="4" rx="2" fill="var(--ink2)"/>
-        <path d="M112 45h14m-5-5 5 5-5 5" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="132" y="14" width="92" height="62" rx="6" fill="var(--well)" stroke="var(--border)"/>
-        <rect x="140" y="23" width="40" height="5" rx="2" fill="var(--muted)"/>
-        <rect x="146" y="34" width="56" height="4" rx="2" fill="var(--ink2)"/>
-        <rect x="146" y="43" width="50" height="4" rx="2" fill="var(--green)"/>
-        <rect x="146" y="52" width="60" height="4" rx="2" fill="var(--ink2)"/>
-        <rect x="146" y="61" width="44" height="4" rx="2" fill="var(--amber)"/>
-        <rect x="236" y="14" width="70" height="62" rx="8" fill="var(--red)" opacity=".14"/>
-        <text x="271" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="var(--red)">MAJOR</text>
-        <text x="271" y="58" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="var(--muted)">1.4 → 2.0</text>
-        <rect x="14" y="88" width="292" height="60" rx="6" fill="var(--well)" stroke="var(--border)"/>
-        <rect x="22" y="96" width="26" height="9" rx="3" fill="var(--accent)" opacity=".25"/>
-        <rect x="54" y="98" width="70" height="5" rx="2" fill="var(--ink)"/>
-        <rect x="22" y="112" width="44" height="8" rx="4" fill="var(--red)"/>
-        <rect x="72" y="113" width="150" height="5" rx="2" fill="var(--text)"/>
-        <rect x="22" y="125" width="44" height="8" rx="4" fill="var(--green)"/>
-        <rect x="72" y="126" width="120" height="5" rx="2" fill="var(--text)"/>
-        <rect x="22" y="138" width="44" height="6" rx="3" fill="var(--violet)"/>
-        <rect x="72" y="138" width="96" height="5" rx="2" fill="var(--muted)"/>
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <text x="16" y="31" font-size="11" font-weight="700" fill="var(--text)">1.4.0</text>
+          <path d="M58 27h18m-6-5 6 5-6 5" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="84" y="31" font-size="11" font-weight="700" fill="var(--red)">2.0.0</text>
+          <rect x="228" y="18" width="76" height="18" rx="9" fill="var(--red)"/><text x="266" y="30" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">MAJOR BUMP</text>
+          <rect x="16" y="44" width="288" height="30" rx="6" fill="var(--card)" stroke="var(--red)"/>
+          <rect x="24" y="52" width="34" height="14" rx="4" fill="var(--accent)" opacity=".18"/><text x="41" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="var(--accent)">GET</text>
+          <text x="66" y="57" fill="var(--text)">/orders/{id}</text><text x="66" y="68" font-size="7.5" fill="var(--muted)">response field "total" removed</text>
+          <rect x="238" y="52" width="58" height="14" rx="7" fill="var(--red)" opacity=".18"/><text x="267" y="62" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--red)">BREAKING</text>
+          <rect x="16" y="78" width="288" height="30" rx="6" fill="var(--card)" stroke="var(--border)"/>
+          <rect x="24" y="86" width="34" height="14" rx="4" fill="var(--green)" opacity=".18"/><text x="41" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="var(--green)">POST</text>
+          <text x="66" y="91" fill="var(--text)">/orders</text><text x="66" y="102" font-size="7.5" fill="var(--muted)">optional field "note" added</text>
+          <rect x="238" y="86" width="58" height="14" rx="7" fill="var(--green)" opacity=".18"/><text x="267" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--green)">SAFE</text>
+          <rect x="16" y="112" width="288" height="30" rx="6" fill="var(--card)" stroke="var(--red)"/>
+          <rect x="24" y="120" width="34" height="14" rx="4" fill="var(--red)" opacity=".18"/><text x="41" y="130" text-anchor="middle" font-size="8" font-weight="700" fill="var(--red)">DEL</text>
+          <text x="66" y="125" fill="var(--text)">/carts/{id}</text><text x="66" y="136" font-size="7.5" fill="var(--muted)">endpoint removed</text>
+          <rect x="238" y="120" width="58" height="14" rx="7" fill="var(--red)" opacity=".18"/><text x="267" y="130" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--red)">BREAKING</text>
+        </g>
       </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/openapi-diff/">OpenAPI Diff</a></h2>
-        <p>Compare two OpenAPI documents (3.0, 3.1 or Swagger 2.0, JSON or YAML) and see every change by endpoint, marked breaking, non-breaking or info with the reason, whether you need a major version, and a Markdown changelog for the PR.</p>
-        <div class="meta"><div class="tags"><span>openapi</span><span>api</span><span>breaking changes</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/openapi-diff">Source</a></div>
+        <p>Compare two OpenAPI documents and see every change by endpoint, marked breaking or not with the reason, plus a Markdown changelog.</p>
+        <div class="meta"><div class="tags"><span>openapi</span><span>breaking changes</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/openapi-diff">Source</a></div>
       </div>
     </article>
 
     <article class="tool" data-tags="ci sec">
-      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="var(--well)"/><rect x="16" y="14" width="288" height="132" rx="8" fill="var(--card)" stroke="var(--border)"/><rect x="16" y="14" width="288" height="22" rx="8" fill="var(--ink2)"/><rect x="16" y="28" width="288" height="8" fill="var(--ink2)"/><text x="26" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">KEY</text><text x="128" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">.example</text><text x="186" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">.env</text><text x="242" y="29" font-family="ui-monospace,monospace" font-size="9" fill="var(--well)">.prod</text><g font-family="ui-monospace,monospace" font-size="9" fill="var(--text)"><text x="26" y="54">DATABASE_URL</text><text x="26" y="76">API_KEY</text><text x="26" y="98">VITE_TOKEN</text><text x="26" y="120">REDIS_URL</text></g><g fill="var(--muted)" opacity=".35"><rect x="128" y="47" width="40" height="9" rx="4.5"/><rect x="128" y="69" width="40" height="9" rx="4.5"/><rect x="128" y="113" width="40" height="9" rx="4.5"/></g><rect x="186" y="47" width="34" height="9" rx="4.5" fill="var(--green)"/><rect x="242" y="47" width="34" height="9" rx="4.5" fill="var(--amber)"/><rect x="186" y="69" width="34" height="9" rx="4.5" fill="var(--green)"/><rect x="242" y="69" width="34" height="9" rx="4.5" fill="var(--red)"/><rect x="186" y="91" width="34" height="9" rx="4.5" fill="var(--violet)"/><rect x="242" y="91" width="34" height="9" rx="4.5" fill="var(--red)"/><rect x="186" y="113" width="34" height="9" rx="4.5" fill="var(--accent)"/><rect x="242" y="113" width="34" height="9" rx="4.5" fill="var(--amber)"/><line x1="16" y1="63" x2="304" y2="63" stroke="var(--border)"/><line x1="16" y1="85" x2="304" y2="85" stroke="var(--border)"/><line x1="16" y1="107" x2="304" y2="107" stroke="var(--border)"/><text x="26" y="139" font-family="ui-monospace,monospace" font-size="8" fill="var(--ink)">PW=abc#123 → "abc"</text></svg>
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="16" width="288" height="20" rx="4" fill="var(--well)"/>
+          <text x="24" y="29" fill="var(--muted)">key</text><text x="122" y="29" fill="var(--muted)">.env.example</text><text x="232" y="29" fill="var(--muted)">.env</text>
+          <rect x="16" y="38" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="55" fill="var(--text)">DATABASE_URL</text><text x="122" y="55" fill="var(--muted)">postgres://…</text><rect x="230" y="44" width="32" height="14" rx="7" fill="var(--green)" opacity=".18"/><text x="246" y="54" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--green)">SET</text>
+          <rect x="16" y="64" width="288" height="26" fill="var(--card)" stroke="var(--border)"/>
+          <text x="24" y="81" fill="var(--text)">API_KEY</text><text x="122" y="81" fill="var(--muted)">your-key-here</text><rect x="230" y="70" width="52" height="14" rx="7" fill="var(--red)" opacity=".18"/><text x="256" y="80" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--red)">MISSING</text>
+          <rect x="16" y="90" width="288" height="26" fill="var(--card)" stroke="var(--red)"/>
+          <text x="24" y="107" fill="var(--text)">VITE_SECRET</text><text x="122" y="107" fill="var(--red)">sk_live_9f2c…</text><rect x="230" y="96" width="52" height="14" rx="7" fill="var(--red)" opacity=".18"/><text x="256" y="106" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--red)">LEAKED</text>
+          <text x="16" y="138" fill="var(--text)">PW=abc#123</text>
+          <path d="M80 135h14m-5-4 5 4-5 4" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="102" y="138" fill="var(--muted)">dotenv reads <tspan fill="var(--amber)" font-weight="700">"abc"</tspan></text>
+        </g>
+      </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/env-diff/">.env Diff</a></h2>
-        <p>Compare .env.example with your env files: missing and extra keys, placeholders, lines Node, dotenv, Compose, Vite or Next.js read differently than they look, and secrets that leaked into the example or client keys.</p>
-        <div class="meta"><div class="tags"><span>dotenv</span><span>vite</span><span>compose</span><span>secrets</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/env-diff">Source</a></div>
+        <p>Compare .env.example with your env files: missing keys, lines each loader reads differently than they look, and leaked secrets.</p>
+        <div class="meta"><div class="tags"><span>dotenv</span><span>secrets</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/env-diff">Source</a></div>
       </div>
     </article>
 
     <article class="tool" data-tags="ci">
-      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="var(--well)"/><rect x="16" y="14" width="288" height="132" rx="10" fill="var(--card)" stroke="var(--border)"/><rect x="28" y="26" width="120" height="16" rx="4" fill="var(--ink)"/><text x="36" y="38" font-family="ui-monospace,monospace" font-size="10" fill="var(--card)">30 2 * * *</text><rect x="156" y="28" width="60" height="12" rx="6" fill="var(--violet)" opacity=".85"/><rect x="28" y="52" width="264" height="10" rx="3" fill="var(--well)"/><g fill="var(--accent)"><rect x="40" y="52" width="3" height="10"/><rect x="76" y="52" width="3" height="10"/><rect x="112" y="52" width="3" height="10"/><rect x="184" y="52" width="3" height="10"/><rect x="220" y="52" width="3" height="10"/><rect x="256" y="52" width="3" height="10"/></g><rect x="148" y="49" width="4" height="16" rx="1" fill="var(--amber)"/><rect x="28" y="72" width="264" height="10" rx="3" fill="var(--well)"/><g fill="var(--green)"><rect x="60" y="72" width="3" height="10"/><rect x="150" y="72" width="3" height="10"/><rect x="240" y="72" width="3" height="10"/></g><rect x="149" y="69" width="5" height="16" rx="1" fill="var(--red)"/><g fill="var(--accent)" opacity=".75"><rect x="28" y="96" width="9" height="9" rx="2"/><rect x="40" y="96" width="9" height="9" rx="2" opacity=".4"/><rect x="52" y="96" width="9" height="9" rx="2"/><rect x="28" y="108" width="9" height="9" rx="2" opacity=".4"/><rect x="40" y="108" width="9" height="9" rx="2"/><rect x="52" y="108" width="9" height="9" rx="2" opacity=".4"/><rect x="28" y="120" width="9" height="9" rx="2"/><rect x="40" y="120" width="9" height="9" rx="2" opacity=".4"/><rect x="52" y="120" width="9" height="9" rx="2"/></g><rect x="76" y="96" width="216" height="34" rx="6" fill="var(--well)" stroke="var(--amber)"/><text x="86" y="110" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="var(--text)">02:30 does not exist</text><text x="86" y="123" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">cron runs it at 03:00 instead</text><rect x="232" y="28" width="60" height="12" rx="6" fill="var(--ink2)"/></svg>
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect x="16" y="16" width="92" height="28" rx="7" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="62" y="34.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="var(--text)">30 2 * * *</text>
+        <text x="120" y="28" font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="var(--text)">At 02:30 every day</text>
+        <text x="120" y="41" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--muted)">Europe/Berlin</text>
+        <path d="M24 82h272" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        <g font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle">
+          <circle cx="64" cy="82" r="5" fill="var(--accent)"/><text x="64" y="68" fill="var(--text)">02:30</text><text x="64" y="102" fill="var(--muted)">Sat 29</text>
+          <circle cx="154" cy="82" r="4.5" fill="var(--card)" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="2.500 2"/><text x="146" y="68" fill="var(--red)" text-decoration="line-through">02:30</text>
+          <circle cx="172" cy="82" r="5" fill="var(--amber)"/><text x="182" y="68" fill="var(--amber)" font-weight="700">03:00</text><text x="163" y="102" fill="var(--muted)">Sun 30</text>
+          <circle cx="262" cy="82" r="5" fill="var(--accent)"/><text x="262" y="68" fill="var(--text)">02:30</text><text x="262" y="102" fill="var(--muted)">Mon 31</text>
+        </g>
+        <rect x="16" y="116" width="288" height="28" rx="6" fill="var(--card)" stroke="var(--amber)"/>
+        <rect x="24" y="123" width="30" height="14" rx="7" fill="var(--amber)" opacity=".2"/><text x="39" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="var(--amber)">DST</text>
+        <text x="62" y="133.5" font-family="system-ui,sans-serif" font-size="9" fill="var(--text)">02:30 does not exist on 30 Mar, runs at 03:00</text>
+      </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/cron-timeline/">Cron Timeline</a></h2>
         <p>Paste cron expressions and see them explained, their next runs in any timezone, DST gaps and repeats, collisions, and the classic traps.</p>
@@ -776,15 +861,27 @@ footer a{color:var(--muted)}
 
     <article class="tool" data-tags="deps">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
-        <g font-family="ui-monospace,monospace" font-size="12" font-weight="700">
-          <rect x="20" y="18" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="32" y="36" fill="var(--green)">+</text>
-          <rect x="48" y="27" width="80" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="236" y="27" width="50" height="8" rx="4" fill="var(--green)" opacity=".8"/>
-          <rect x="20" y="50" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="32" y="68" fill="var(--red)">−</text>
-          <rect x="48" y="59" width="64" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="236" y="59" width="50" height="8" rx="4" fill="var(--red)" opacity=".8"/>
-          <rect x="20" y="82" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.5"/><text x="31" y="100" fill="var(--amber)">↑</text>
-          <rect x="48" y="91" width="96" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="200" y="91" width="28" height="8" rx="4" fill="var(--ink)"/><rect x="236" y="91" width="50" height="8" rx="4" fill="var(--amber)"/>
-          <rect x="20" y="114" width="280" height="26" rx="6" fill="var(--card)" stroke="var(--border)"/><text x="28" y="132" fill="var(--violet)">×2</text>
-          <rect x="56" y="123" width="72" height="8" rx="4" fill="var(--text)" opacity=".6"/><rect x="236" y="123" width="50" height="8" rx="4" fill="var(--violet)" opacity=".8"/>
+        <g font-family="ui-monospace,monospace" font-size="9">
+          <rect x="16" y="18" width="288" height="26" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+          <text x="34" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="var(--green)">+</text>
+          <text x="50" y="35" font-size="10" font-weight="700" fill="var(--text)">zod</text>
+          <text x="112" y="35" fill="var(--muted)">3.23.8</text>
+          <rect x="238" y="24" width="58" height="14" rx="7" fill="var(--green)" opacity=".18"/><text x="267" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--green)">ADDED</text>
+          <rect x="16" y="50" width="288" height="26" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+          <text x="34" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="var(--red)">−</text>
+          <text x="50" y="67" font-size="10" font-weight="700" fill="var(--text)">moment</text>
+          <text x="112" y="67" fill="var(--muted)">2.30.1</text>
+          <rect x="238" y="56" width="58" height="14" rx="7" fill="var(--red)" opacity=".18"/><text x="267" y="66" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--red)">REMOVED</text>
+          <rect x="16" y="82" width="288" height="26" rx="6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="34" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">↑</text>
+          <text x="50" y="99" font-size="10" font-weight="700" fill="var(--text)">react</text>
+          <text x="112" y="99" fill="var(--muted)">18.3.1 → 19.0.0</text>
+          <rect x="238" y="88" width="58" height="14" rx="7" fill="var(--amber)" opacity=".18"/><text x="267" y="98" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--amber)">MAJOR</text>
+          <rect x="16" y="114" width="288" height="26" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+          <text x="34" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="var(--violet)">×2</text>
+          <text x="50" y="131" font-size="10" font-weight="700" fill="var(--text)">lodash</text>
+          <text x="112" y="131" fill="var(--muted)">3.10.1, 4.17.21</text>
+          <rect x="238" y="120" width="58" height="14" rx="7" fill="var(--violet)" opacity=".18"/><text x="267" y="130" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--violet)">DUPLICATE</text>
         </g>
       </svg>
       <div class="body">
@@ -796,13 +893,17 @@ footer a{color:var(--muted)}
 
     <article class="tool" data-tags="deps">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
-        <path d="M100 12h120v132l-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6z" fill="var(--card)" stroke="var(--border)"/>
-        <rect x="136" y="22" width="48" height="8" rx="4" fill="var(--text)" opacity=".7"/>
-        <path d="M112 38h96" stroke="var(--ink)" stroke-dasharray="3 3"/>
-        <g fill="var(--text)" opacity=".5"><rect x="112" y="46" width="52" height="6" rx="3"/><rect x="112" y="60" width="40" height="6" rx="3"/><rect x="112" y="74" width="60" height="6" rx="3"/><rect x="112" y="88" width="34" height="6" rx="3"/><rect x="112" y="102" width="46" height="6" rx="3"/></g>
-        <g fill="var(--muted)"><rect x="184" y="46" width="24" height="6" rx="3"/><rect x="190" y="60" width="18" height="6" rx="3"/><rect x="180" y="74" width="28" height="6" rx="3"/><rect x="192" y="88" width="16" height="6" rx="3"/><rect x="186" y="102" width="22" height="6" rx="3"/></g>
-        <path d="M112 116h96" stroke="var(--ink)" stroke-dasharray="3 3"/>
-        <rect x="112" y="124" width="36" height="8" rx="4" fill="var(--text)" opacity=".8"/><rect x="172" y="124" width="36" height="8" rx="4" fill="var(--red)"/>
+        <path d="M98 10h124v136l-10.33 6-10.33-6-10.33 6-10.33-6-10.33 6-10.33-6-10.33 6-10.33-6-10.33 6-10.33-6-10.33 6-10.37-6z" fill="var(--card)" stroke="var(--border)"/>
+        <g font-family="ui-monospace,monospace" font-size="8.5">
+          <text x="160" y="27" text-anchor="middle" font-weight="700" fill="var(--text)" letter-spacing=".08em">BUNDLE RECEIPT</text>
+          <path d="M110 35h100M110 97h100" stroke="var(--ink)" stroke-dasharray="3 3"/>
+          <text x="110" y="50" fill="var(--text)">next</text><text x="210" y="50" text-anchor="end" fill="var(--muted)">121 MB</text>
+          <text x="110" y="63" fill="var(--text)">react-dom</text><text x="210" y="63" text-anchor="end" fill="var(--muted)">4.5 MB</text>
+          <text x="110" y="76" fill="var(--text)">lodash</text><text x="210" y="76" text-anchor="end" fill="var(--muted)">1.4 MB</text>
+          <text x="110" y="89" fill="var(--text)">zod</text><text x="210" y="89" text-anchor="end" fill="var(--muted)">0.7 MB</text>
+          <text x="110" y="113" font-weight="700" fill="var(--text)">TOTAL</text><text x="210" y="113" text-anchor="end" font-weight="700" fill="var(--red)">127.6 MB</text>
+        </g>
+        <g fill="var(--text)" opacity=".75"><rect x="110" y="122" width="2" height="14"/><rect x="115" y="122" width="4" height="14"/><rect x="122" y="122" width="1.5" height="14"/><rect x="126" y="122" width="3" height="14"/><rect x="132" y="122" width="1.5" height="14"/><rect x="136" y="122" width="5" height="14"/><rect x="144" y="122" width="2" height="14"/><rect x="149" y="122" width="1.5" height="14"/><rect x="153" y="122" width="4" height="14"/><rect x="160" y="122" width="2" height="14"/><rect x="165" y="122" width="3" height="14"/><rect x="171" y="122" width="1.5" height="14"/><rect x="175" y="122" width="5" height="14"/><rect x="183" y="122" width="2" height="14"/><rect x="188" y="122" width="3" height="14"/><rect x="194" y="122" width="1.5" height="14"/><rect x="198" y="122" width="4" height="14"/><rect x="205" y="122" width="2" height="14"/><rect x="208.5" y="122" width="1.5" height="14"/></g>
       </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/bundle-receipt/">Bundle Receipt</a></h2>
@@ -813,12 +914,15 @@ footer a{color:var(--muted)}
 
     <article class="tool" data-tags="ai">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
-        <g fill="var(--muted)" font-family="ui-monospace,monospace" font-size="10"><text x="20" y="34">Read</text><text x="20" y="64">Edit</text><text x="20" y="94">Bash</text><text x="20" y="124">Think</text></g>
-        <path d="M60 140h240" stroke="var(--border)"/>
-        <rect x="60" y="24" width="26" height="14" rx="3" fill="var(--accent)"/><rect x="132" y="24" width="14" height="14" rx="3" fill="var(--accent)"/><rect x="240" y="24" width="20" height="14" rx="3" fill="var(--accent)"/>
-        <rect x="90" y="54" width="38" height="14" rx="3" fill="var(--green)"/><rect x="196" y="54" width="40" height="14" rx="3" fill="var(--green)"/>
-        <rect x="150" y="84" width="42" height="14" rx="3" fill="var(--amber)"/><rect x="264" y="84" width="36" height="14" rx="3" fill="var(--amber)"/>
-        <rect x="64" y="114" width="10" height="14" rx="3" fill="var(--violet)"/><rect x="112" y="114" width="16" height="14" rx="3" fill="var(--violet)"/><rect x="236" y="114" width="8" height="14" rx="3" fill="var(--violet)"/>
+        <g fill="var(--muted)" font-family="ui-monospace,monospace" font-size="9"><text x="16" y="30">Think</text><text x="16" y="52">Read</text><text x="16" y="74">Edit</text><text x="16" y="96">Bash</text><text x="16" y="118">You</text></g>
+        <g stroke="var(--border)"><path d="M60 20v112M140 20v112M220 20v112M300 20v112" stroke-dasharray="2 4"/><path d="M60 132h244"/></g>
+        <rect x="60" y="20" width="6" height="13" rx="3" fill="var(--violet)"/><rect x="190" y="20" width="8" height="13" rx="3" fill="var(--violet)"/>
+        <rect x="68" y="42" width="20" height="13" rx="3" fill="var(--accent)"/><rect x="132" y="42" width="14" height="13" rx="3" fill="var(--accent)"/>
+        <rect x="92" y="64" width="38" height="13" rx="3" fill="var(--green)"/><rect x="242" y="64" width="22" height="13" rx="3" fill="var(--green)"/>
+        <rect x="150" y="86" width="38" height="13" rx="3" fill="var(--amber)"/><rect x="178" y="86" width="10" height="13" rx="3" fill="var(--red)"/><rect x="268" y="86" width="32" height="13" rx="3" fill="var(--amber)"/>
+        <rect x="200" y="108" width="40" height="13" rx="3" fill="var(--ink2)" stroke="var(--ink)" stroke-dasharray="3 2"/>
+        <text x="220" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" fill="var(--muted)">waiting</text>
+        <g font-family="ui-monospace,monospace" font-size="8" fill="var(--muted)" text-anchor="middle"><text x="60" y="146">0m</text><text x="140" y="146">5m</text><text x="220" y="146">10m</text><text x="298" y="146">15m</text></g>
       </svg>
       <div class="body">
         <h2><a href="https://thiraphat-ps-dev.github.io/session-timeline/">Session Timeline</a></h2>
@@ -828,8 +932,9 @@ footer a{color:var(--muted)}
     </article>
 
   </section>
-  <p class="empty" id="empty" hidden>No tools in this group yet.</p>
+  <p class="empty" id="empty" hidden><span id="empty-text">No tools match.</span><button type="button" id="reset">Show all tools</button></p>
 
+  <div class="also" id="also">
   <h3>Also made</h3>
   <section class="grid" aria-label="Other tools">
 
@@ -867,6 +972,7 @@ footer a{color:var(--muted)}
     </article>
 
   </section>
+  </div>
 
   <footer>
     <span>Made by <a href="https://github.com/thiraphat-ps-dev">Thiraphat</a>. MIT licensed.</span>
@@ -886,18 +992,60 @@ footer a{color:var(--muted)}
     label();
   });
 
-  var buttons = document.querySelectorAll('.filters button'), tools = document.querySelectorAll('#tools .tool'), empty = document.getElementById('empty');
+  var buttons = document.querySelectorAll('.filters button'), tools = document.querySelectorAll('#tools .tool'),
+      others = document.querySelectorAll('#also .tool'), also = document.getElementById('also'),
+      empty = document.getElementById('empty'), emptyText = document.getElementById('empty-text'),
+      count = document.getElementById('count'), q = document.getElementById('q'), filter = 'all';
+
+  function tagsOf(t) { return (t.dataset.tags || '').split(' '); }
+  function textOf(t) { return t._text || (t._text = t.querySelector('.body').textContent.toLowerCase()); }
+
   buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.dataset.filter, shown = 0;
-      buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      tools.forEach(function (t) {
-        var on = f === 'all' || t.dataset.tags.split(' ').indexOf(f) !== -1;
-        t.hidden = !on; if (on) shown++;
-      });
-      empty.hidden = shown > 0;
-    });
+    var f = b.dataset.filter, n = 0;
+    tools.forEach(function (t) { if (f === 'all' || tagsOf(t).indexOf(f) !== -1) n++; });
+    if (f === 'all') n += others.length;
+    var s = document.createElement('span'); s.className = 'n'; s.textContent = n; b.appendChild(s);
+    b.addEventListener('click', function () { filter = f; apply(true); });
   });
+  q.placeholder = 'Search ' + (tools.length + others.length) + ' tools';
+
+  function apply(writeHash) {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0, more = 0;
+    function matches(t) { var x = textOf(t); return words.every(function (w) { return x.indexOf(w) !== -1; }); }
+    buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.filter === filter)); });
+    tools.forEach(function (t) {
+      var on = (filter === 'all' || tagsOf(t).indexOf(filter) !== -1) && matches(t);
+      t.hidden = !on; if (on) shown++;
+    });
+    others.forEach(function (t) {
+      var on = filter === 'all' && matches(t);
+      t.hidden = !on; if (on) more++;
+    });
+    also.hidden = more === 0;
+    empty.hidden = shown + more > 0;
+    if (!empty.hidden) emptyText.textContent = words.length ? 'No tools match "' + q.value.trim() + '".' : 'No tools in this group yet.';
+    count.textContent = (filter === 'all' && !words.length) ? '' : (shown + more) + (shown + more === 1 ? ' tool' : ' tools');
+    count.hidden = !count.textContent;
+    if (writeHash) { try { history.replaceState(null, '', filter === 'all' ? location.pathname + location.search : '#' + filter); } catch (e) {} }
+  }
+
+  q.addEventListener('input', function () { apply(false); });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; apply(false); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+    e.preventDefault(); q.focus(); q.select();
+  });
+  document.getElementById('reset').addEventListener('click', function () { q.value = ''; filter = 'all'; apply(true); q.focus(); });
+
+  function fromHash() {
+    var h = location.hash.slice(1), ok = false;
+    buttons.forEach(function (b) { if (b.dataset.filter === h) ok = true; });
+    filter = ok ? h : 'all'; apply(false);
+  }
+  addEventListener('hashchange', fromHash);
+  fromHash();
 })();
 </script>
 </body>
