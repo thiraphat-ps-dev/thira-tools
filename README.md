@@ -4,6 +4,14 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 
 **Live:** https://thiraphat-ps-dev.github.io/thira-tools/
 
+## For everyone
+
+| Tool | What it does |
+|---|---|
+| [ID Copy Watermark](https://github.com/thiraphat-ps-dev/id-watermark) | Watermark an ID card copy with its purpose and cover private details before sending it (Thai and English) |
+
+## For developers
+
 | Tool | What it does |
 |---|---|
 | [GQL Inspector](https://github.com/thiraphat-ps-dev/gql-inspector) | Split a GraphQL cURL into query, variables and headers; view, search and diff JSON responses |
@@ -51,7 +59,7 @@ Each tool lives in its own repository. This repository only holds the index page
 
 ## Adding a tool
 
-Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `db`, `ci` for Git, CI and Docker, `perf`, `sec`, `i18n`, `a11y`, `seo`, `css`, `deps`, `ai`).
+Copy one `<article class="tool">` block in `index.html`, change the links, text and preview SVG, and set `data-tags` to one of the filter keys (`api`, `ts`, `test`, `debug`, `db`, `ci` for Git, CI and Docker, `perf`, `sec`, `i18n`, `a11y`, `seo`, `css`, `deps`, `ai`). Tools for non-developers go in the `#everyone` section with `data-tags="everyone"`.
 
 ## License
 
