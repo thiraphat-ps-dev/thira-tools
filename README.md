@@ -10,6 +10,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 |---|---|
 | [ID Copy Watermark](https://github.com/thiraphat-ps-dev/id-watermark) | Watermark an ID card copy with its purpose and cover private details before sending it (Thai and English) |
 | [Photo Under X KB](https://github.com/thiraphat-ps-dev/photo-under-kb) | Shrink photos to fit an upload limit such as 200 KB, at the best quality that fits (Thai and English) |
+| [Bill Split + PromptPay QR](https://github.com/thiraphat-ps-dev/bill-split) | Split a bill equally or by item and make a PromptPay QR for each person (Thai and English) |
 
 ## For developers
 
