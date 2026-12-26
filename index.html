@@ -970,6 +970,39 @@ footer a{color:var(--muted)}
       </div>
     </article>
 
+    <article class="tool" data-tags="ci">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect x="16" y="14" width="288" height="132" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="30" y="36" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--muted)">1</text><text x="46" y="36" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)">build/</text><text x="30" y="54" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--muted)">2</text><text x="46" y="54" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--muted)" text-decoration="line-through">!build/keep.txt</text><text x="30" y="72" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--muted)">3</text><text x="46" y="72" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)">*.log</text><path d="M16 84h288" stroke="var(--border)"/><text x="30" y="103" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)">build/keep.txt</text><rect x="172" y="93" width="54" height="14" rx="7" fill="var(--red)" opacity=".2"/><text x="199" y="103" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--red)">IGNORED</text><text x="236" y="103" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--muted)">line 1</text><text x="30" y="123" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)">src/app.ts</text><rect x="172" y="113" width="78" height="14" rx="7" fill="var(--green)" opacity=".2"/><text x="211" y="123" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--green)">NOT IGNORED</text><text x="30" y="139" font-family="system-ui,sans-serif" font-size="8" fill="var(--muted)">Line 2 is never read: its folder is already ignored</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/gitignore-checker/">Gitignore Checker</a></h2>
+        <p>Paste a .gitignore and a list of paths: which are ignored, which line decided it, and why a ! line did not work.</p>
+        <div class="meta"><div class="tags"><span>git</span><span>gitignore</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/gitignore-checker">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="deps ci">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect x="16" y="14" width="288" height="132" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="30" y="36" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)" font-weight="700">npm run build</text><path d="M32 44v72" stroke="var(--ink2)"/><circle cx="32" cy="59" r="8" fill="var(--amber)" opacity=".2"/><text x="32" y="62" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="var(--amber)">1</text><text x="48" y="62" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)" font-weight="700">prebuild</text><text x="150" y="62" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--muted)">rm -rf dist</text><circle cx="32" cy="81" r="8" fill="var(--accent)" opacity=".2"/><text x="32" y="84" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="var(--accent)">2</text><text x="48" y="84" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)" font-weight="700">build</text><text x="150" y="84" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--muted)">tsc</text><circle cx="50" cy="103" r="8" fill="var(--accent)" opacity=".2"/><text x="50" y="106" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="var(--accent)">3</text><text x="66" y="106" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)" font-weight="700">lint</text><text x="150" y="106" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--muted)">eslint src</text><circle cx="32" cy="125" r="8" fill="var(--amber)" opacity=".2"/><text x="32" y="128" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="var(--amber)">4</text><text x="48" y="128" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)" font-weight="700">postbuild</text><text x="150" y="128" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--muted)">node size.js</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/scripts-graph/">Scripts Graph</a></h2>
+        <p>Paste a package.json and pick a script: what npm run really runs, in order, with hooks, nested calls, missing scripts and cycles.</p>
+        <div class="meta"><div class="tags"><span>npm</span><span>package.json</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/scripts-graph">Source</a></div>
+      </div>
+    </article>
+
+    <article class="tool" data-tags="sec api">
+      <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
+        <rect x="16" y="14" width="288" height="132" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="30" y="36" font-family="ui-monospace,monospace" font-size="10"><tspan fill="var(--red)">eyJhbGciOi</tspan><tspan fill="var(--muted)">.</tspan><tspan fill="var(--violet)">eyJzdWIiOiJ1c2Vy</tspan><tspan fill="var(--muted)">.</tspan><tspan fill="var(--teal)">c2lnbmF0dXJl</tspan></text><path d="M16 48h288" stroke="var(--border)"/><text x="30" y="68" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--red)">alg</text><text x="66" y="68" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)">HS256</text><text x="30" y="87" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--violet)">sub</text><text x="66" y="87" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)">user_1042</text><text x="30" y="106" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--violet)">exp</text><text x="66" y="106" font-family="ui-monospace,monospace" font-size="9.5" fill="var(--text)">in 14 minutes</text><rect x="190" y="77" width="100" height="14" rx="7" fill="var(--green)" opacity=".2"/><text x="240" y="87" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--green)">✓ KEY MATCHES</text><rect x="190" y="97" width="100" height="14" rx="7" fill="var(--amber)" opacity=".2"/><text x="240" y="107" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--amber)">! NO AUDIENCE</text><text x="30" y="134" font-family="system-ui,sans-serif" font-size="8.5" fill="var(--muted)">Decoded in your browser, never sent</text>
+      </svg>
+      <div class="body">
+        <h2><a href="https://thiraphat-ps-dev.github.io/jwt-inspector/">JWT Inspector</a></h2>
+        <p>Paste a JSON Web Token: its claims, when it expires, the risks worth a look, and whether the signature matches your key.</p>
+        <div class="meta"><div class="tags"><span>jwt</span><span>auth</span></div><a class="src" href="https://github.com/thiraphat-ps-dev/jwt-inspector">Source</a></div>
+      </div>
+    </article>
+
     <article class="tool" data-tags="deps debug">
       <svg class="shot" viewBox="0 0 320 160" aria-hidden="true">
         <rect x="16" y="16" width="288" height="30" rx="8" fill="var(--card)" stroke="var(--red)" stroke-width="1.5"/>
