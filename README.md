@@ -53,6 +53,7 @@ A home page for my small developer tools. Each one is a single HTML file that ru
 | [Gitignore Checker](https://github.com/thiraphat-ps-dev/gitignore-checker) | See which paths a .gitignore ignores, the line that decided it, and why a negation did not work |
 | [Scripts Graph](https://github.com/thiraphat-ps-dev/scripts-graph) | See what npm run really runs, in order: hooks, nested scripts, missing scripts and cycles |
 | [JWT Inspector](https://github.com/thiraphat-ps-dev/jwt-inspector) | Read a JSON Web Token, its times and risks, and check its signature against a key |
+| [Vuln Fix Planner](https://github.com/thiraphat-ps-dev/vuln-fix-planner) | Paste a Trivy, yarn or npm audit result with your lockfile: what brings in each vulnerable package, and the smallest change that fixes it |
 | [ERESOLVE Reader](https://github.com/thiraphat-ps-dev/eresolve-reader) | Read an npm peer dependency conflict: who wants which version, and the fixes, safest first |
 | [Lockfile Diff](https://github.com/thiraphat-ps-dev/lockfile-diff) | See what changed between two lockfiles |
 | [Bundle Receipt](https://github.com/thiraphat-ps-dev/bundle-receipt) | A package.json as a shop receipt, priced by install size |
